@@ -1,23 +1,43 @@
 import type { Metadata } from "next";
-import { Archivo, Hanken_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// Brand display face — bold, wide, modern (Google-Fonts stand-in for "Horizon").
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
+/* Both faces are self-hosted from src/app/fonts rather than fetched by
+   next/font/google.
+
+   next/font/google downloads the font at BUILD time, so every Docker build on
+   the VPS needed to reach fonts.gstatic.com. That turned an outside service
+   into a hard build dependency: a deploy failed in the build container with
+   `module-not-found` on the generated Hanken CSS purely because the fetch did
+   not land, and a retry of the identical commit succeeded. Shipping the files
+   makes the build hermetic — no network, no flake, one less thing that can
+   break a deploy at the worst moment.
+
+   These are the upstream latin-subset variable files (Archivo v25, Hanken
+   Grotesk v12), which carry the whole 100–900 weight axis in one file each, so
+   three files replace the ten static cuts the old config requested. Declaring
+   the range as `weight: "100 900"` lets any weight in it be used; the six and
+   four weights listed before are all inside it. To refresh, re-fetch the latin
+   @font-face from the Google Fonts CSS API and drop the .woff2 in place. */
+
+// Brand display face — bold, wide, modern (stand-in for "Horizon").
+const archivo = localFont({
+  src: [
+    { path: "./fonts/archivo-latin.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/archivo-latin-italic.woff2", weight: "100 900", style: "italic" },
+  ],
   variable: "--font-archivo",
   display: "swap",
+  fallback: ["sans-serif"],
 });
 
 // Brand body face — clean, professional grotesque (stand-in for "Telegraf").
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const hanken = localFont({
+  src: [{ path: "./fonts/hanken-grotesk-latin.woff2", weight: "100 900", style: "normal" }],
   variable: "--font-hanken",
   display: "swap",
+  fallback: ["sans-serif"],
 });
 
 export const metadata: Metadata = {
