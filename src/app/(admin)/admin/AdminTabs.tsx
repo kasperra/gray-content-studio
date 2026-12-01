@@ -19,6 +19,7 @@ const tabs = [
   { href: "/admin/diagnostic", label: "Diagnostic" },
   { href: "/admin/offer", label: "Offer" },
   { href: "/admin/campaigns", label: "Campaigns" },
+  { href: "/admin/sale", label: "Sale" },
 ];
 
 function isActive(pathname: string, href: string) {

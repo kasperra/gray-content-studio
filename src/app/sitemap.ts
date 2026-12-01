@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CAMPAIGNS } from "@/modules/campaigns/campaigns";
+import { SALE_DEFAULTS, SALE_SLUG, saleState } from "@/modules/sale/sale";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { BLOG_POSTS, INDUSTRIES } from "@/content/site";
 import { SITE_URL as BASE } from "@/lib/site";
@@ -52,10 +53,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));
+  /* The sale, only while it is actually running. Like the campaigns above this
+     reads the code defaults rather than the config store, so the sitemap stays
+     a pure function: a sale moved or switched off in Admin drops out on the
+     next deploy, and the page de-indexes itself immediately either way (its
+     metadata goes noindex the moment the window closes). */
+  const sale =
+    saleState(Date.now(), SALE_DEFAULTS).phase === "live"
+      ? [
+          {
+            url: `${BASE}/${SALE_SLUG}`,
+            changeFrequency: "daily" as const,
+            priority: 0.9,
+          },
+        ]
+      : [];
   const legal = ["/privacy", "/terms", "/offer-terms"].map((p) => ({
     url: `${BASE}${p}`,
     changeFrequency: "yearly" as const,
     priority: 0.2,
   }));
-  return [...statics, ...work, ...industries, ...blog, ...campaigns, ...legal];
+  return [...statics, ...work, ...industries, ...blog, ...campaigns, ...sale, ...legal];
 }

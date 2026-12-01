@@ -3,6 +3,9 @@ import Link from "next/link";
 import { Container } from "@/components/sections";
 import { Eyebrow } from "@/components/Buttons";
 import { PricingPackages } from "./PricingPackages";
+import { SalePromo } from "@/modules/sale/SalePromo";
+import { getSaleSettings } from "@/modules/sale/actions";
+import { nowMs } from "@/modules/sale/sale";
 
 export const metadata: Metadata = {
   title: "Pricing & Estimate Calculator",
@@ -10,7 +13,14 @@ export const metadata: Metadata = {
     "Transparent video production and event coverage pricing — package examples, event photography and video packages from $450, and a real-time estimate calculator built on Gray Content Studio's public rate card.",
 };
 
-export default function PricingPage() {
+/* Reads the sale's settings, so the band above the rate card is regenerated
+   periodically rather than pinned at build time. The percentage itself is live
+   in the browser either way — see SalePromo. */
+export const revalidate = 300;
+
+export default async function PricingPage() {
+  const sale = await getSaleSettings();
+
   return (
     <>
       <section className="pt-48 pb-16">
@@ -36,6 +46,10 @@ export default function PricingPage() {
           </p>
         </Container>
       </section>
+
+      {/* The sale, above the card it discounts — renders nothing when one
+          isn't running. */}
+      <SalePromo settings={sale} serverNow={nowMs()} context="ratecard" />
 
       <PricingPackages />
     </>

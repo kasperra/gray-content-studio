@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { SALE_DEFAULTS, SALE_SLUG, saleState } from "@/modules/sale/sale";
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg";
@@ -16,6 +17,43 @@ export function Wordmark({ className = "" }: { className?: string }) {
       Gray<span className="text-accent">·</span>Content<span className="text-accent">·</span>Studio
     </Link>
   );
+}
+
+/* Whether to put the sale in the nav.
+
+   
+   Checked against the window in the code defaults rather than the config store:
+   the nav is on every public page, and a database read here would make the
+   whole marketing site render dynamically. The consequence is the one to know
+   about — if the studio moves the sale's dates from Admin → Sale, this link
+   follows the dates in modules/sale/sale.ts, not the edited ones, so a moved
+   window wants the defaults moved with it.
+
+   Read as an external store rather than held in state. The nav sits in a
+   statically generated layout, so its HTML is built once and served for as
+   long as the cache holds it — deciding this at build time would bake in a
+   sale that had since ended, or hide one that had since started. The server
+   snapshot is therefore always false and the real answer arrives on the
+   client, which is the same shape the contact form uses for its stored
+   estimate. The link then takes itself out of the nav the moment the sale
+   ends, with nothing to remember to remove in January. */
+function saleRunning(): boolean {
+  return saleState(Date.now(), SALE_DEFAULTS).phase === "live";
+}
+
+function saleServerSnapshot(): boolean {
+  return false;
+}
+
+/** Re-read on return, so a tab left open across the sale's last midnight stops
+    offering a discount that has closed. */
+function subscribeToSale(onChange: () => void): () => void {
+  document.addEventListener("visibilitychange", onChange);
+  window.addEventListener("focus", onChange);
+  return () => {
+    document.removeEventListener("visibilitychange", onChange);
+    window.removeEventListener("focus", onChange);
+  };
 }
 
 const links = [
@@ -35,6 +73,8 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+
+  const sale = useSyncExternalStore(subscribeToSale, saleRunning, saleServerSnapshot);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -78,6 +118,17 @@ export function Nav() {
 
         {/* Desktop navigation */}
         <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
+          {sale && (
+            <Link
+              href={`/${SALE_SLUG}`}
+              aria-current={isActive(pathname, `/${SALE_SLUG}`) ? "page" : undefined}
+              className={`relative shrink-0 text-[0.88rem] font-semibold tracking-[0.06em] text-accent rounded-sm transition-colors hover:text-ink ${focusRing} after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-accent after:transition-all after:duration-300 ${
+                isActive(pathname, `/${SALE_SLUG}`) ? "after:w-full" : "after:w-0 hover:after:w-full"
+              }`}
+            >
+              Sale
+            </Link>
+          )}
           {links.map((l) => {
             const active = isActive(pathname, l.href);
             return (
@@ -142,6 +193,17 @@ export function Nav() {
         }`}
       >
         <nav className="w-[min(1200px,92vw)] mx-auto flex flex-col pt-6" aria-label="Mobile">
+          {sale && (
+            <Link
+              href={`/${SALE_SLUG}`}
+              className={`flex items-center justify-between border-b border-rule py-5 font-display text-[1.4rem] font-semibold text-accent rounded-sm transition-colors hover:text-ink ${focusRing}`}
+            >
+              Sale
+              <span aria-hidden="true" className="text-accent text-[1rem]">
+                →
+              </span>
+            </Link>
+          )}
           {links.map((l) => {
             const active = isActive(pathname, l.href);
             return (

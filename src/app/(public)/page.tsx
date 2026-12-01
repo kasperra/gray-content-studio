@@ -9,6 +9,9 @@ import { SERVICES, PROCESS_STEPS, INDUSTRIES, PACKAGES, FAQS } from "@/content/s
 import { CASE_STUDIES } from "@/content/case-studies";
 import { CampaignPromo } from "@/modules/campaigns/CampaignPromo";
 import { getCampaigns } from "@/modules/campaigns/actions";
+import { SalePromo } from "@/modules/sale/SalePromo";
+import { getSaleSettings } from "@/modules/sale/actions";
+import { nowMs } from "@/modules/sale/sale";
 
 const ORG_JSONLD = {
   "@context": "https://schema.org",
@@ -50,7 +53,7 @@ export const revalidate = 300;
 
 export default async function HomePage() {
   const featured = CASE_STUDIES.filter((c) => c.featured).slice(0, 3);
-  const campaigns = await getCampaigns();
+  const [campaigns, sale] = await Promise.all([getCampaigns(), getSaleSettings()]);
 
   return (
     <>
@@ -137,6 +140,9 @@ export default async function HomePage() {
           </Reveal>
         </Container>
       </section>
+
+      {/* The sale — renders nothing when one isn't running */}
+      <SalePromo settings={sale} serverNow={nowMs()} />
 
       {/* Seasonal campaign — renders nothing when no season is running */}
       <CampaignPromo campaign={campaigns.find((c) => c.published) ?? null} />
