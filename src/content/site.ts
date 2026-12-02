@@ -22,42 +22,56 @@ export const CLIENTS: { name: string; logo: string }[] = [
   { name: "CCWA", logo: "/img/trusted/ccwa.png" },
 ];
 
-export const SERVICES = [
+/* The nine headline services on the home page. `href` points each card at
+   the page that sells it — /services/<slug> for the twenty service pages,
+   or /event-coverage, which already owns event intent with real packages.
+   Before these were links, the home page described nine services and
+   offered no route into any of them. */
+export const SERVICES: { title: string; outcome: string; href: string }[] = [
   {
     title: "Commercial Production",
     outcome: "TV and digital spots that sell — from a 30-second broadcast commercial to platform-native ad creative.",
+    href: "/services/commercial-production",
   },
   {
     title: "Brand Films",
     outcome: "The story of your company, told cinematically — the video that makes prospects choose you before the first call.",
+    href: "/services/brand-films",
   },
   {
     title: "Photography",
     outcome: "Headshots, products, events, and real estate — imagery consistent with your brand across every channel.",
+    href: "/services/photography",
   },
   {
     title: "Drone Services",
     outcome: "Licensed aerial and FPV cinematography that gives properties, venues, and campaigns undeniable production value.",
+    href: "/services/drone-video",
   },
   {
     title: "Editing & Post-Production",
     outcome: "A decade of cutting for platforms and audiences — color, sound, and pacing engineered to hold attention.",
+    href: "/services/video-editing",
   },
   {
     title: "Motion Graphics & Animation",
     outcome: "2D animation and kinetic graphics that make complex ideas land in seconds.",
+    href: "/services/motion-graphics",
   },
   {
     title: "Podcast Production",
     outcome: "Network-grade podcast editing — the same pipeline trusted for daily celebrity shows at iHeartRadio.",
+    href: "/services/podcast-production",
   },
   {
     title: "Monthly Content Packages",
     outcome: "A always-on content engine: reels, shorts, and social video delivered on a monthly cadence.",
+    href: "/services/social-media-video",
   },
   {
     title: "Event Coverage",
     outcome: "Photography and video that capture the people, energy, and detail of galas, conferences, fundraisers, and launches — delivered as a gallery and social-ready clips.",
+    href: "/event-coverage",
   },
 ];
 
@@ -370,69 +384,17 @@ export const FAQS: Faq[] = [
   },
 ];
 
-export type BlogPost = {
-  slug: string;
-  title: string;
-  description: string;
-  date: string;
-  category: string;
-  readMinutes: number;
-  paragraphs: string[];
-};
+/* Articles live in content/articles.ts, which owns the BlogPost type and
+   every post. They moved there when posts gained structure — headings,
+   lists, tables, an extractable answer and their own FAQs — because that
+   is a lot of data to keep in the middle of the site's other content, and
+   because articles.ts imports nothing, which keeps the dependency
+   one-directional (site → articles) and a cycle impossible.
 
-/* Seed articles — replace or extend anytime. Each renders at /blog/[slug]. */
-export const BLOG_POSTS: BlogPost[] = [
-  {
-    slug: "how-much-does-video-production-cost",
-    title: "How Much Does Video Production Actually Cost in 2026?",
-    description:
-      "A transparent breakdown of what goes into video production pricing — and how to budget for content that pays for itself.",
-    date: "2026-06-15",
-    category: "Pricing",
-    readMinutes: 6,
-    paragraphs: [
-      "Ask ten production companies what a video costs and you'll get ten answers — usually after three discovery calls. We think that's backwards. Here's how video pricing actually works, using our own public rate card as the example.",
-      "Every video project has four cost layers: pre-production (strategy, scripts, storyboards), production (crew, equipment, locations), post-production (editing, color, sound, graphics), and delivery (formats, captions, platform versions). A 'cheap' quote usually means one of these layers is missing — and you'll feel it in the final cut.",
-      "For reference: a professional half-day shoot runs around $500, full-day $900. Advanced editing bills around $125/hour. A finished 30–60 second commercial, all layers included, typically lands between $1,500 and $6,500 depending on concept complexity. Monthly social content packages start around $1,400.",
-      "The real question isn't 'what does video cost' — it's 'what does the video need to do?' A brand film that wins you two enterprise contracts pays for itself hundreds of times over. A reel that dies with 200 views was expensive at any price. Start with the business outcome, and the budget conversation gets easy.",
-      "Want a real number for your project? Our pricing calculator uses our actual rate card — no email gate, no sales call required.",
-    ],
-  },
-  {
-    slug: "why-every-business-needs-a-brand-film",
-    title: "Why Every Business Needs a Brand Film (Not Just Ads)",
-    description:
-      "Ads interrupt. Brand films convince. Here's why the story video on your homepage may be the highest-leverage marketing asset you own.",
-    date: "2026-05-20",
-    category: "Strategy",
-    readMinutes: 5,
-    paragraphs: [
-      "Your prospects research you before they ever talk to you. By the time someone books a call, they've seen your website, your socials, and your reviews. The question is what impression that research left — and nothing shapes it faster than a brand film.",
-      "A brand film is the two-to-three minute video that answers the questions every buyer silently asks: Who are these people? Do they understand my problem? Can I trust them with my money? Text can claim; film demonstrates.",
-      "The math favors film, too. A brand film lives on your homepage, plays in your sales deck, opens your webinars, runs as pre-roll, and cuts down into a dozen social clips. One production, years of use, every channel.",
-      "The businesses that benefit most are the ones who think they're 'not visual' — contractors, B2B services, medical practices. When nobody in your category is telling their story well, the first one who does owns the market's attention.",
-    ],
-  },
-  {
-    slug: "short-form-video-strategy-2026",
-    title: "The Short-Form Video Strategy That Actually Works",
-    description:
-      "Reels, Shorts, and TikTok reward consistency over virality. Here's the production system that keeps brands posting without burning out.",
-    date: "2026-04-10",
-    category: "Social Media",
-    readMinutes: 5,
-    paragraphs: [
-      "Every brand knows it should be posting short-form video. Most last three weeks. The problem isn't ideas — it's production burnout: shooting, editing, captioning, and posting is a part-time job nobody was hired for.",
-      "The fix is batching. One well-planned half-day shoot yields 8–12 pieces of short-form content when it's shot with the edit in mind: multiple setups, varied framings, hooks captured deliberately rather than hoped for in the edit.",
-      "Platform-native beats cross-posted. A vertical edit with burned-in captions, a 1.5-second hook, and platform-specific pacing consistently outperforms the same footage exported once and blasted everywhere. The extra edit cost is small; the reach difference isn't.",
-      "Consistency compounds. The algorithm rewards accounts that post reliably, and audiences trust brands they see weekly. That's why we structure short-form as monthly packages rather than one-off projects — the tenth week of consistent posting is where the results live.",
-    ],
-  },
-];
-
-export function getBlogPost(slug: string) {
-  return BLOG_POSTS.find((p) => p.slug === slug);
-}
+   Re-exported here so every existing `from "@/content/site"` import of
+   BLOG_POSTS, BlogPost or getBlogPost keeps working unchanged. */
+export type { BlogPost, ArticleBlock } from "./articles";
+export { BLOG_POSTS, getBlogPost } from "./articles";
 
 export function getIndustry(slug: string) {
   return INDUSTRIES.find((i) => i.slug === slug);

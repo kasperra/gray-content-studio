@@ -7,6 +7,7 @@ import { HeroVideo } from "@/components/HeroVideo";
 import { Container, TrustedBy, WorkCard, MeetFounder, SectionHead } from "@/components/sections";
 import { SERVICES, PROCESS_STEPS, INDUSTRIES, PACKAGES, FAQS } from "@/content/site";
 import { CASE_STUDIES } from "@/content/case-studies";
+import { LEGAL } from "@/content/legal";
 import { CampaignPromo } from "@/modules/campaigns/CampaignPromo";
 import { getCampaigns } from "@/modules/campaigns/actions";
 import { SalePromo } from "@/modules/sale/SalePromo";
@@ -26,12 +27,33 @@ const ORG_JSONLD = {
       logo: `${SITE_URL}/img/iheart.jpg`,
     },
     {
+      /* A LocalBusiness with no address is the most common reason a local
+         page never earns a map or local-pack placement. The parts come
+         from content/legal.ts, which is the one place the studio's real
+         address lives, so this can never drift from the legal pages. */
       "@type": "LocalBusiness",
       name: "Gray Content Studio",
       "@id": `${SITE_URL}/#business`,
       url: SITE_URL,
+      email: LEGAL.email,
       priceRange: "$$",
-      areaServed: "United States",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: LEGAL.street,
+        addressLocality: LEGAL.city,
+        addressRegion: LEGAL.state,
+        postalCode: LEGAL.zip,
+        addressCountry: LEGAL.country,
+      },
+      areaServed: [
+        "Richmond, Virginia",
+        "Henrico County, Virginia",
+        "Chesterfield County, Virginia",
+        "Hampton Roads, Virginia",
+        "Northern Virginia",
+        "Washington, DC",
+        "United States",
+      ],
     },
     // Every service, not a slice — a slice silently drops anything added later
     // out of the structured data.
@@ -101,16 +123,29 @@ export default async function HomePage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
             {SERVICES.map((s, i) => (
               <Reveal key={s.title} delay={(i % 4) * 0.1}>
-                <div className="relative border-t border-rule pt-6 h-full before:content-[''] before:absolute before:-top-px before:left-0 before:w-12 before:h-px before:bg-accent">
+                <Link
+                  href={s.href}
+                  className="group relative block border-t border-rule pt-6 h-full before:content-[''] before:absolute before:-top-px before:left-0 before:w-12 before:h-px before:bg-accent"
+                >
                   <span className="font-display italic text-accent text-[0.95rem]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="font-display text-[1.3rem] font-semibold mt-2">{s.title}</h3>
+                  <h3 className="font-display text-[1.3rem] font-semibold mt-2 transition-colors group-hover:text-accent">
+                    {s.title}
+                  </h3>
                   <p className="text-muted text-[0.94rem] mt-3">{s.outcome}</p>
-                </div>
+                </Link>
               </Reveal>
             ))}
           </div>
+          <Reveal className="mt-12 text-center">
+            <Link
+              href="/services"
+              className="text-accent text-[0.9rem] font-semibold hover:underline underline-offset-4"
+            >
+              All twenty services, with prices →
+            </Link>
+          </Reveal>
         </Container>
       </section>
 
@@ -190,6 +225,95 @@ export default async function HomePage() {
               Compare all eight industries →
             </Link>
           </p>
+        </Container>
+      </section>
+
+      {/* Audiences and service areas.
+
+          Forty-one pages — twenty-five role pages and sixteen location
+          pages — need a path from the site's highest-authority page, not
+          only from the footer. This section is that path, and it also does
+          a job for visitors: most people arriving here identify by their
+          role or their city before they identify by a service name. */}
+      <section className="py-24 border-t border-rule">
+        <Container>
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
+            <Reveal>
+              <Eyebrow>Who We Work With</Eyebrow>
+              <SectionTitle className="text-[clamp(1.6rem,3.2vw,2.3rem)]">
+                Built for your job, not just your industry
+              </SectionTitle>
+              <p className="text-muted text-[1rem] mt-4 leading-relaxed">
+                A wedding planner needs different footage from an ad manager, who needs something
+                different again from a development director. Twenty-five pages covering what the
+                engagement actually looks like from where you are sitting.
+              </p>
+              <div className="flex flex-wrap gap-2.5 mt-7">
+                {[
+                  { slug: "wedding-planners", label: "Wedding planners" },
+                  { slug: "event-coordinators", label: "Event coordinators" },
+                  { slug: "advertising-managers", label: "Ad managers" },
+                  { slug: "marketing-directors", label: "Marketing directors" },
+                  { slug: "realtors", label: "Realtors" },
+                  { slug: "nonprofit-directors", label: "Nonprofits" },
+                ].map((a) => (
+                  <Link
+                    key={a.slug}
+                    href={`/for/${a.slug}`}
+                    className="inline-block border border-rule rounded-full px-5 py-2 text-[0.85rem] text-muted hover:text-accent hover:border-accent transition-colors"
+                  >
+                    {a.label}
+                  </Link>
+                ))}
+              </div>
+              <p className="mt-7">
+                <Link
+                  href="/for"
+                  className="text-accent text-[0.9rem] font-semibold hover:underline underline-offset-4"
+                >
+                  See all twenty-five →
+                </Link>
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <Eyebrow>Service Areas</Eyebrow>
+              <SectionTitle className="text-[clamp(1.6rem,3.2vw,2.3rem)]">
+                Richmond-based, and honest about the drive
+              </SectionTitle>
+              <p className="text-muted text-[1rem] mt-4 leading-relaxed">
+                The first 25 round-trip miles are included and the rest bills at 75 cents a mile, so
+                every service-area page publishes the actual travel figure instead of hiding it in a
+                quote.
+              </p>
+              <div className="flex flex-wrap gap-2.5 mt-7">
+                {[
+                  { slug: "richmond-va", label: "Richmond" },
+                  { slug: "henrico-va", label: "Henrico" },
+                  { slug: "chesterfield-va", label: "Chesterfield" },
+                  { slug: "charlottesville-va", label: "Charlottesville" },
+                  { slug: "hampton-roads", label: "Hampton Roads" },
+                  { slug: "northern-virginia", label: "Northern Virginia" },
+                ].map((l) => (
+                  <Link
+                    key={l.slug}
+                    href={`/locations/${l.slug}`}
+                    className="inline-block border border-rule rounded-full px-5 py-2 text-[0.85rem] text-muted hover:text-accent hover:border-accent transition-colors"
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+              </div>
+              <p className="mt-7">
+                <Link
+                  href="/locations"
+                  className="text-accent text-[0.9rem] font-semibold hover:underline underline-offset-4"
+                >
+                  Every area, with travel costs →
+                </Link>
+              </p>
+            </Reveal>
+          </div>
         </Container>
       </section>
 

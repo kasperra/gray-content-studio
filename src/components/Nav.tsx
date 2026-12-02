@@ -57,6 +57,7 @@ function subscribeToSale(onChange: () => void): () => void {
 }
 
 const links = [
+  { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
   { href: "/pricing", label: "Pricing" },
   { href: "/diagnostic", label: "Diagnostic" },

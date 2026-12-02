@@ -3,6 +3,8 @@ import { CAMPAIGNS } from "@/modules/campaigns/campaigns";
 import { SALE_DEFAULTS, SALE_SLUG, saleState } from "@/modules/sale/sale";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { BLOG_POSTS, INDUSTRIES } from "@/content/site";
+import { ALL_LANDING_PAGES } from "@/content/pages";
+import { landingHref } from "@/content/landing";
 import { SITE_URL as BASE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -18,6 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/work",
     "/pricing",
+    "/services",
+    "/for",
+    "/locations",
     "/industries",
     "/event-coverage",
     "/process",
@@ -40,9 +45,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   const blog = BLOG_POSTS.map((p) => ({
     url: `${BASE}/blog/${p.slug}`,
-    lastModified: p.date,
-    changeFrequency: "yearly" as const,
+    // The revision date, not the publication date. A pricing article
+    // revised this month should not tell a crawler it last changed in June.
+    lastModified: p.updated ?? p.date,
+    changeFrequency: "monthly" as const,
     priority: 0.6,
+  }));
+  /* The three landing families — services, audiences and locations. Read
+     from one array so adding a page adds a sitemap entry automatically;
+     the alternative, a hand-maintained list, is how pages end up live and
+     undiscovered. Priority sits above the blog and below the hubs: these
+     are the pages meant to be entered from search. */
+  const landing = ALL_LANDING_PAGES.map((p) => ({
+    url: `${BASE}${landingHref(p)}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
   }));
   // Seasonal campaigns, only while they're published. Read from the code
   // defaults rather than the config store so the sitemap stays a pure function
@@ -73,5 +90,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "yearly" as const,
     priority: 0.2,
   }));
-  return [...statics, ...work, ...industries, ...blog, ...campaigns, ...sale, ...legal];
+  return [
+    ...statics,
+    ...landing,
+    ...work,
+    ...industries,
+    ...blog,
+    ...campaigns,
+    ...sale,
+    ...legal,
+  ];
 }

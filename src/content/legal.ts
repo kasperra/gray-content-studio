@@ -10,5 +10,15 @@ export const LEGAL = {
   email: "kasra@graycontentstudio.co",
   /** Must stay a real, monitored postal address — see CAN-SPAM, above. */
   postalAddress: "Gray Content Studio, 815 Porter Street, Richmond, VA 23224, United States",
+  /* The same address in parts, for schema.org PostalAddress in the
+     LocalBusiness markup the location pages emit. A crawler reading a
+     structured address against a one-line string that disagrees with it
+     is worse than emitting neither, so these must stay in sync with
+     `postalAddress` above — they describe the same building. */
+  street: "815 Porter Street",
+  city: "Richmond",
+  state: "VA",
+  zip: "23224",
+  country: "US",
   lastUpdated: "August 24, 2026",
 } as const;

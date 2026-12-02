@@ -3,6 +3,7 @@ import { PROCESS_STEPS } from "@/content/site";
 import { Container } from "@/components/sections";
 import { Eyebrow, ButtonGold } from "@/components/Buttons";
 import { Reveal } from "@/components/Reveal";
+import { ServiceIndex } from "@/components/ServiceIndex";
 
 export const metadata: Metadata = {
   title: "Our Production Process",
@@ -41,6 +42,15 @@ export default function ProcessPage() {
           </ol>
         </Container>
       </section>
+
+      {/* The seven steps describe how anything gets made here and name
+          nothing that does. A visitor who has just read the process is
+          exactly the person who wants to know what it can be pointed at. */}
+      <ServiceIndex
+        eyebrow="What the process produces"
+        title="The same seven steps, twenty different outcomes"
+        lede="Every project runs this way, whether it is a $175 reel or a $6,500 campaign. What changes is the scope at each stage — and these pages say exactly what that looks like per service."
+      />
 
       <section className="text-center py-24 border-t border-rule bg-[radial-gradient(60%_80%_at_50%_100%,var(--color-accent-soft),transparent_60%)]">
         <Container>

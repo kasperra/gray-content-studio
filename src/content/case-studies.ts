@@ -22,6 +22,14 @@ export type CaseStudy = {
   results: string[];
   gallery: string[];
   featured?: boolean;
+  /** Service-page slugs (content/pages/services.ts) for the work that
+      actually produced this. Rendered in the sidebar as "Services behind
+      this", which is the one link a visitor who likes a case study wants
+      next — and which gives the service pages an inbound link from the
+      part of the site carrying the real proof. Checked by
+      content/landing.test.ts, so a renamed service page fails the test
+      rather than silently dropping the links. */
+  services?: string[];
 };
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -52,6 +60,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     gallery: [],
     featured: true,
+    services: ["commercial-production", "corporate-video", "training-videos"],
   },
   {
     slug: "iheartradio",
@@ -80,6 +89,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     gallery: ["/img/iheart.jpg"],
     featured: true,
+    services: ["podcast-production", "video-editing"],
   },
   {
     slug: "zohran-mamdani",
@@ -105,6 +115,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     gallery: ["/img/mamdani-1.jpg", "/img/mamdani-2.jpg"],
     featured: true,
+    services: ["livestream-production", "video-editing"],
   },
   {
     slug: "michael-blake",
@@ -132,6 +143,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Message discipline maintained across dozens of rapid-turnaround videos",
     ],
     gallery: ["/img/blake-2.jpg", "/img/blake-1.jpg"],
+    services: ["social-media-video", "video-editing"],
   },
   {
     slug: "anthem",
@@ -158,6 +170,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Brand and regulatory compliance maintained across every deliverable",
     ],
     gallery: [],
+    services: ["brand-films", "testimonial-videos", "corporate-video"],
   },
   {
     slug: "dominion-energy",
@@ -184,6 +197,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "A dependable production partner for recurring campaigns",
     ],
     gallery: ["/img/dominion.avif"],
+    services: ["corporate-video", "brand-films", "drone-video"],
   },
   {
     slug: "ll-flooring",
@@ -210,6 +224,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "TV, social, product, and internal video handled by one partner",
     ],
     gallery: ["/img/llflooring.jpg"],
+    services: ["social-media-video", "commercial-production", "product-videos"],
   },
   {
     slug: "1md-nutrition",
@@ -237,6 +252,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Creative that attracted high-end athletes to the brand",
     ],
     gallery: ["/img/1md.jpg"],
+    services: ["commercial-production", "product-videos"],
   },
   {
     slug: "hair-la-vie",
@@ -262,6 +278,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Consistent product education across Amazon and social",
     ],
     gallery: ["/img/hairlavie.jpg"],
+    services: ["video-editing", "social-media-video", "product-videos"],
   },
   {
     slug: "essential-elements",
@@ -282,6 +299,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "A distinctive, energetic brand look across paid and organic channels",
     ],
     gallery: ["/img/hero.jpg"],
+    services: ["product-videos", "product-photography", "social-media-video"],
   },
   {
     slug: "vpap",
@@ -303,6 +321,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "The flagship app demonstrated clearly enough for first-time users",
     ],
     gallery: ["/img/vpap.jpeg"],
+    services: ["brand-films", "motion-graphics", "explainer-videos"],
   },
   {
     slug: "ccwa",
@@ -323,6 +342,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Authentic, human-first storytelling for enrollment marketing",
     ],
     gallery: [],
+    services: ["testimonial-videos", "recruitment-videos"],
   },
   {
     slug: "visit-tappahannock",
@@ -341,6 +361,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     deliverables: ["Tourism promotional videos", "Local business features"],
     results: ["A visual identity for the town's tourism push"],
     gallery: ["/img/tappahannock.avif"],
+    services: ["brand-films", "drone-video"],
   },
   {
     slug: "gigantic",
@@ -366,6 +387,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Intimidating subject matter repositioned as approachable education",
     ],
     gallery: ["/img/gigantic.jpg"],
+    services: ["explainer-videos", "motion-graphics"],
   },
   {
     slug: "teddy",
@@ -391,6 +413,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Content serving both direct sales and the app experience",
     ],
     gallery: ["/img/teddy.avif"],
+    services: ["training-videos", "explainer-videos"],
   },
 ];
 

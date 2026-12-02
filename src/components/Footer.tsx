@@ -20,21 +20,31 @@ const cols = [
   {
     title: "Studio",
     links: [
+      /* The services hub, not the home page's #services anchor. Twenty
+         service pages need a crawlable path from every public page, and an
+         in-page anchor gives them none. */
+      { href: "/services", label: "Services" },
       { href: "/work", label: "Work" },
       { href: "/process", label: "Process" },
       { href: "/pricing", label: "Pricing" },
       { href: "/event-coverage", label: "Event Coverage" },
       ...campaignLinks,
-      { href: "/#services", label: "Services" },
+    ],
+  },
+  {
+    title: "Explore",
+    links: [
+      { href: "/for", label: "Who We Work With" },
+      { href: "/industries", label: "Industries" },
+      { href: "/locations", label: "Service Areas" },
+      { href: "/blog", label: "Articles" },
     ],
   },
   {
     title: "Resources",
     links: [
       { href: "/diagnostic", label: "Content Diagnostic" },
-      { href: "/blog", label: "Blog" },
       { href: "/faq", label: "FAQ" },
-      { href: "/industries", label: "Industries" },
     ],
   },
   {
@@ -63,7 +73,7 @@ export function Footer() {
               Cinematic video production, editing, and animation for brands that demand to be watched.
             </p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-10">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-10">
             {cols.map((col) => (
               <div key={col.title}>
                 <p className="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-accent mb-3">{col.title}</p>
