@@ -6,6 +6,8 @@ import { CASE_STUDIES, getCaseStudy } from "@/content/case-studies";
 import { Container, WorkCard } from "@/components/sections";
 import { Eyebrow, ButtonGold } from "@/components/Buttons";
 import { Reveal } from "@/components/Reveal";
+import { getLandingPage } from "@/content/pages";
+import { landingHref } from "@/content/landing";
 
 export function generateStaticParams() {
   return CASE_STUDIES.map((c) => ({ slug: c.slug }));
@@ -64,6 +66,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     "dominion-energy",
   ]);
   const videoSrc = VIDEO_SLUGS.has(cs.slug) ? `/video/${cs.slug}.mp4` : null;
+
+  /* The service pages behind this work. A dead slug resolves to undefined
+     and is filtered out rather than throwing, so content/landing.test.ts
+     is what actually catches one. */
+  const services = (cs.services ?? [])
+    .map((slug) => getLandingPage("service", slug))
+    .filter((p): p is NonNullable<ReturnType<typeof getLandingPage>> => Boolean(p));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -160,6 +169,28 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 ))}
               </ul>
             </Reveal>
+            {services.length > 0 && (
+              <Reveal className="bg-surface border border-rule rounded-lg p-7">
+                <h2 className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-accent">
+                  Services behind this
+                </h2>
+                <ul className="mt-4 space-y-2.5">
+                  {services.map((p) => (
+                    <li key={p.slug}>
+                      <Link
+                        href={landingHref(p)}
+                        className="flex gap-2.5 text-[0.92rem] text-ink/85 hover:text-accent transition-colors"
+                      >
+                        <span className="text-accent shrink-0" aria-hidden="true">
+                          →
+                        </span>
+                        {p.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
             <Reveal className="bg-accent-soft border border-accent/40 rounded-lg p-7 text-center">
               <p className="font-display text-[1.2rem] font-semibold">Want results like this?</p>
               <ButtonGold href="/#contact" className="mt-5">Start a Project</ButtonGold>
@@ -188,9 +219,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <Link href="/work" className="text-muted text-[0.9rem] hover:text-ink transition-colors">
             ← All case studies
           </Link>
-          <Link href="/industries" className="text-muted text-[0.9rem] hover:text-ink transition-colors">
-            Video for your industry →
-          </Link>
+          <span className="flex flex-wrap gap-x-6 gap-y-2 justify-end">
+            <Link href="/services" className="text-muted text-[0.9rem] hover:text-ink transition-colors">
+              All services →
+            </Link>
+            <Link href="/industries" className="text-muted text-[0.9rem] hover:text-ink transition-colors">
+              Video for your industry →
+            </Link>
+          </span>
         </Container>
       </section>
     </article>

@@ -247,7 +247,35 @@ for (const post of BLOG_POSTS) {
   }
 }
 
-/* ---- 10. The link graph has no orphans.
+/* ---- 10. Case studies point at the services that produced them.
+
+        The sidebar renders these as links and filters out anything that
+        does not resolve, so a renamed service page would quietly empty
+        the card on a case study rather than break a build. ---- */
+
+const serviceSlugs = new Set(landingPagesOf("service").map((p) => p.slug));
+let casesWithServices = 0;
+for (const cs of CASE_STUDIES) {
+  if (!cs.services?.length) continue;
+  casesWithServices += 1;
+  assert.equal(
+    new Set(cs.services).size,
+    cs.services.length,
+    `work/${cs.slug}: lists the same service twice`,
+  );
+  for (const slug of cs.services) {
+    assert.ok(
+      serviceSlugs.has(slug),
+      `work/${cs.slug}: services "${slug}" is not a service page`,
+    );
+  }
+}
+assert.ok(
+  casesWithServices >= CASE_STUDIES.length - 1,
+  `only ${casesWithServices} of ${CASE_STUDIES.length} case studies name the services behind them — the ones that do not are a dead end for a visitor who liked the work`,
+);
+
+/* ---- 11. The link graph has no orphans.
 
         A page reachable only from its hub and the sitemap is the exact
         shape that gets crawled and left as discovered-but-not-indexed,

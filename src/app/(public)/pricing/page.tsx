@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/sections";
 import { Eyebrow } from "@/components/Buttons";
 import { PricingPackages } from "./PricingPackages";
+import { ServiceIndex } from "@/components/ServiceIndex";
 import { SalePromo } from "@/modules/sale/SalePromo";
 import { getSaleSettings } from "@/modules/sale/actions";
 import { nowMs } from "@/modules/sale/sale";
@@ -52,6 +53,15 @@ export default async function PricingPage() {
       <SalePromo settings={sale} serverNow={nowMs()} context="ratecard" />
 
       <PricingPackages />
+
+      {/* The rate card prices 86 line items and explains none of them. This
+          is the bridge: every service, what it starts at, and a page saying
+          what the line items add up to. */}
+      <ServiceIndex
+        eyebrow="What these rates buy"
+        title="Every service, and where it starts"
+        lede="The calculator prices the parts. These pages explain what each one includes, what arrives at the end, and which line items a project like yours actually needs."
+      />
     </>
   );
 }
