@@ -371,7 +371,7 @@ export const BLOG_POSTS: BlogPost[] = [
         a: "Access, decisions, and a named approver. Brand guidelines, logos as vector files, any existing footage, and the review chain at kickoff. The single most useful thing a client provides is one person empowered to say yes.",
       },
     ],
-    related: ["video-production", "corporate-video", "marketing-directors", "photoshoot-producers"],
+    related: ["washington-dc", "video-production", "corporate-video", "marketing-directors", "photoshoot-producers"],
     articles: ["how-much-does-video-production-cost", "internal-communications-video-guide"],
   },
 
@@ -755,7 +755,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         kind: "ul",
         items: [
-          "Washington DC — inside the Special Flight Rules Area, unmanned flight is prohibited citywide, and no workaround exists",
+          "Washington DC — inside the Special Flight Rules Area, drone flight in the city needs an FAA and TSA waiver, which is rarely practical for a video shoot",
           "Arlington, Alexandria and much of Fairfax — inside the inner ring of that same area",
           "National Park Service land — flight over NPS property is prohibited, which covers the National Mall, Jamestown and Yorktown",
           "Near airports — controlled airspace, including eastern Henrico by Richmond International, needs authorization in advance",

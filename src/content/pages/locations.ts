@@ -83,7 +83,7 @@ export const LOCATION_PAGES: LandingPage[] = [
     rateIds: ["videohalf", "videofull", "photoaddon", "drone", "advedit", "evtessentials"],
     relatedWork: ["dominion-energy", "vpap", "ccwa"],
     relatedPages: [
-      "law-firms", "associations", "video-production",
+      "washington-dc", "law-firms", "associations", "video-production",
       "henrico-va",
       "chesterfield-va",
       "short-pump-va",
@@ -1063,11 +1063,11 @@ export const LOCATION_PAGES: LandingPage[] = [
     priceFrom: "from $900/day",
     question: "Can you fly a drone in Northern Virginia?",
     answer:
-      "Mostly no, close to DC. Washington National Airport anchors a Special Flight Rules Area covering a 30-mile radius around the capital, and drone flight within the inner 15-nautical-mile ring is effectively prohibited — which includes Arlington, Alexandria, and much of Fairfax County. Beyond that ring, flight is possible with normal airspace authorization. We confirm per address at scouting and plan elevated ground alternatives where flight is off the table.",
+      "Mostly no, close to DC. Washington National Airport anchors a Special Flight Rules Area covering a 30-mile radius around the capital, and drone flight within the inner 15-nautical-mile ring needs an FAA and TSA waiver, so it is effectively off the table — which includes Arlington, Alexandria, and much of Fairfax County. Beyond that ring, flight is possible with normal airspace authorization. We confirm per address at scouting and plan elevated ground alternatives where flight is off the table.",
     facts: [
       { label: "Travel", value: "About $142 round trip from the Richmond studio, plus $250 overnight" },
       { label: "Shoot rates", value: "$500 half day, $900 full day, second camera $500" },
-      { label: "Drone", value: "Prohibited inside the DC Special Flight Rules Area inner ring" },
+      { label: "Drone", value: "Needs an FAA and TSA waiver inside the inner ring around DC" },
       { label: "Strong fit", value: "Associations, government contractors, SaaS, law firms, healthcare" },
     ],
     sections: [
@@ -1090,7 +1090,7 @@ export const LOCATION_PAGES: LandingPage[] = [
       {
         heading: "The airspace, in detail",
         body:
-          "This is the single most common surprise on a Northern Virginia shoot. The Special Flight Rules Area around Washington extends 30 miles, and inside the inner 15-nautical-mile ring unmanned flight is not permitted. Arlington, Alexandria, and much of Fairfax sit inside it. Further out — Loudoun, western Prince William — flight is generally possible with authorization. Asking at scouting rather than on the day is the whole difference.",
+          "This is the single most common surprise on a Northern Virginia shoot. The Special Flight Rules Area around Washington extends 30 miles, and inside the inner 15-nautical-mile ring unmanned flight is not permitted without an FAA and TSA waiver. Arlington, Alexandria, and much of Fairfax sit inside it. Further out — Loudoun, western Prince William — flight is generally possible with authorization. Asking at scouting rather than on the day is the whole difference.",
       },
     ],
     deliverables: [
@@ -1120,74 +1120,155 @@ export const LOCATION_PAGES: LandingPage[] = [
     ],
   },
 
+  /* The figures for permits, insurance and airspace on this page were read
+     from the agencies' own pages on 2026-12-23: D.C. Code § 2-1204.11d and
+     entertainment.dc.gov (fees, $1M certificate), 54 U.S.C. 100905 and
+     nps.gov/nama (Park Service), faa.gov (drones). The statute and the
+     National Mall's page do not fully agree on small crews, and the copy says
+     so on purpose. Re-check all four when revising. The example budgets add up
+     from modules/pricing/data.ts. */
   {
     slug: "washington-dc",
     kind: "location",
-    title: "Video Production in Washington, DC",
+    title: "Video Production Company Serving Washington, DC",
     description:
-      "Video production in Washington, DC — association and nonprofit films, advocacy content, press conferences, and Capitol Hill coverage. Permits and the drone prohibition explained up front.",
+      "Washington, DC video production with published prices: $500 half day, $900 full day, about $143 travel. Corporate, association, nonprofit and event video, with DC permits handled.",
     eyebrow: "Service Areas",
-    h1: "Video production in Washington, DC",
+    h1: "Washington, DC video production with the prices on the page",
     lede:
-      "Associations, nonprofits, and advocacy organizations — produced by a studio with political and nonprofit credits, and an honest account of what DC will and will not let you film.",
+      "Corporate, association, nonprofit and event video for DC organizations. We are based in Richmond, about two hours south, and we would rather tell you that and the travel cost now than on the invoice.",
+    ctaLabel: "Get a DC Quote",
     place: "Washington, DC",
     region: "Washington, District of Columbia",
-    priceFrom: "from $900/day",
-    question: "What are the rules for filming in Washington, DC?",
+    priceFrom: "from $500",
+    question: "How much does video production cost in Washington, DC?",
     answer:
-      "Three things govern most DC shoots. Commercial filming on National Park Service land, which includes the National Mall and most monument areas, requires an NPS permit arranged in advance. Drone flight is prohibited across the city under the Washington Special Flight Rules Area. And filming on Capitol grounds or inside federal buildings requires permission from the relevant office. Sidewalk and private-property shooting is generally straightforward.",
+      "With Gray Content Studio, a DC shoot costs $500 for a half day or $900 for a full day, plus about $143 in travel from Richmond. A single edited interview video typically totals around $1,750, and a two-camera corporate shoot with editing around $3,400. Filming in public space can add a city permit, set by DC law at $30 per production plus $150 per day per location.",
     facts: [
-      { label: "Travel", value: "About $143 round trip from the Richmond studio, plus $250 overnight" },
-      { label: "Drone", value: "Prohibited citywide — no exceptions under the SFRA" },
-      { label: "Permits", value: "NPS permit needed for the Mall and monument areas; $150 coordination per permit" },
-      { label: "Credits", value: "Zohran Mamdani, Michael Blake, Virginia Public Access Project" },
+      { label: "Shoot rates", value: "$500 half day, $900 full day, second camera $500" },
+      { label: "Travel", value: "About $143 round trip; overnight stay $250 when a schedule needs one" },
+      { label: "Event coverage", value: "$450, $850 or $1,400 for 2, 4 or 6 hours, plus travel" },
+      { label: "City film permit", value: "$30 application plus $150 per day per location in public space" },
+      { label: "Permit coordination", value: "$150 per permit, on top of the agency's own fee" },
+      { label: "Drone", value: "Not allowed in the city without an FAA and TSA waiver" },
     ],
     sections: [
       {
-        heading: "The work that happens here",
+        heading: "What a DC project costs, start to finish",
         body:
-          "DC's video economy is advocacy and association work: issue films, member stories, annual meeting content, press conferences, and the rapid-response pieces that a news cycle demands. It rewards speed and standards at the same time, which is why production credits in political and nonprofit work matter more here than a commercial reel does.",
-      },
-      {
-        heading: "Permits, plainly",
-        body:
-          "DC is permit-heavy and perfectly workable, as long as the questions are asked weeks rather than days in advance.",
+          "Plenty of production companies want a call before they give a number. These are three common projects built from our public rate card, with travel included, so you can check a budget before you talk to anyone.",
         bullets: [
-          "National Mall and monument areas — National Park Service permit required for commercial filming",
-          "Capitol grounds and congressional offices — permission through the relevant office, scheduled in advance",
-          "City streets and sidewalks — generally straightforward, but equipment on a tripod can need coordination",
-          "Private property and association offices — the venue's own permission, which is usually the fastest path",
+          "One interview, edited: half day, lighting, audio, 6 hours of advanced editing and travel comes to $1,743",
+          "Corporate video: full day, second camera, lighting, audio, 10 hours of advanced editing, one overnight and travel comes to $3,393",
+          "Evening gala or reception: six hours of photo and video coverage, one overnight and travel comes to $1,793",
+          "Editing only, from footage you already have: $75 to $125 per hour, with no travel at all",
         ],
       },
       {
-        heading: "No drone, so plan the establishing shot differently",
+        heading: "Corporate video production in DC",
         body:
-          "The Washington Special Flight Rules Area prohibits unmanned flight across the city, and there is no workaround worth discussing. Establishing shots come from rooftops with building permission, elevated interiors, licensed stock, or ground-level work with a gimbal — all of which need deciding at pre-production rather than improvising when someone asks for an aerial.",
+          "Headquarters and government-affairs offices here need executive messages, internal updates, recruiting films and stakeholder pieces that several people will review. We work to brand guidelines and staged approvals, the way we have for ExxonMobil, Anthem and Dominion Energy. Interviews are lit and tested before your executive walks in, because the person on camera usually has thirty minutes and a car waiting.",
+      },
+      {
+        heading: "Associations, nonprofits and advocacy",
+        body:
+          "Much of the city's video exists to move a member, a donor or a legislator. That calls for real people, careful wording and speed when a vote is moved up. Our related work includes a brand video and app showcase for the Virginia Public Access Project, the edit of Zohran Mamdani's acceptance speech, and weekly content for Michael Blake's congressional campaign.",
+        bullets: [
+          "Member and beneficiary stories, with consent settled before filming",
+          "Issue explainers with the bill number and call to action kept editable",
+          "Annual meetings, with interviews filmed while members are in town",
+          "Same-day edits at a 50% rush when the news will not wait",
+        ],
+      },
+      {
+        heading: "Filming permits in DC: three landlords, three answers",
+        body:
+          "Who controls the ground decides which permission you need, and a single block can change hands. Allow a few weeks if a shoot depends on public space.",
+        bullets: [
+          "City streets, sidewalks and city parks: a film permit from the Office of Cable Television, Film, Music and Entertainment, with a certificate showing $1 million liability per occurrence",
+          "The National Mall and memorials: National Park Service land. Federal law now exempts some crews of fewer than six using handheld gear, but the Mall's own permit page still asks for one, so we confirm in writing first",
+          "Capitol grounds, congressional offices and federal buildings: permission from the office in charge of that building",
+          "Your own office or a hotel: the owner or venue, which is by far the quickest route",
+        ],
+      },
+      {
+        heading: "Drone shots, and what to use in their place",
+        body:
+          "The FAA treats the airspace around Washington as national defense airspace. Close to the city, a drone flight needs both an FAA and TSA waiver and a reason that justifies one, so we do not build a schedule around getting it. A rooftop with building permission, a high office window, licensed aerial footage or a gimbal shot at street level will usually do the same job in the edit.",
+      },
+      {
+        heading: "When to hire a DC-based crew, and when to hire us",
+        body:
+          "If you need a camera on site in an hour, or a different small shoot every few days, hire someone in the District. We make sense when the shoot can be scheduled, when you want filming and editing from one team, or when a full day can be packed with several videos. Travel is a fixed $143 or so, which matters much less across four videos than across one.",
       },
     ],
     deliverables: [
-      { name: "Issue or member film", detail: "Interview-led film with b-roll, captioned and cut for multiple lengths." },
-      { name: "Press and statement assets", detail: "Broadcast-spec statement, soundbites, transcript, and social cuts." },
-      { name: "Event and hearing capture", detail: "Multicam coverage with board audio and clips out the same day." },
-      { name: "Permit and access plan", detail: "Permissions arranged in advance at $150 per permit coordination." },
+      { name: "Corporate and executive video", detail: "Lit interviews with b-roll, captioned, in web, internal and social versions." },
+      { name: "Association and advocacy films", detail: "Member stories and issue explainers, with graphics you can revise later." },
+      { name: "Event and conference coverage", detail: "Edited photos, a recap video and clips, with same-day selects for $200." },
+      { name: "Statement and press video", detail: "A finished statement, soundbites, transcript and social cuts." },
+      { name: "Permit and access plan", detail: "Who controls each location, what they need, and a fallback if they say no." },
+      { name: "Remote editing", detail: "Send footage from any DC shoot and review the cut online." },
     ],
-    rateIds: ["videofull", "overnight", "permit", "interview", "livestream", "advedit"],
-    relatedWork: ["zohran-mamdani", "vpap", "anthem"],
-    relatedPages: ["northern-virginia", "political-campaigns", "pr-firms", "nonprofit-directors", "richmond-va"],
+    steps: [
+      { name: "Send the basics", text: "Date, address, who is on camera and where the video will be used. You get a personal reply within one business day." },
+      { name: "Get an itemized quote", text: "Shoot, crew, editing, travel and permits on separate lines, from the same rate card you can see on this site." },
+      { name: "Clear the location", text: "Building access, certificates of insurance and any permits are arranged before the date is final." },
+      { name: "Film", text: "We arrive early to set up. For an early call in DC we recommend staying the night before, at $250." },
+      { name: "Review online", text: "Everyone comments in one place with timestamps. One revision round is included." },
+      { name: "Receive every version", text: "The main video, shorter cuts and captions, sized for wherever they will run." },
+    ],
+    rateIds: [
+      "videohalf",
+      "videofull",
+      "secondcam",
+      "lighting",
+      "audio",
+      "advedit",
+      "evtspotlight",
+      "permit",
+      "overnight",
+    ],
+    relatedWork: ["vpap", "zohran-mamdani", "anthem"],
+    relatedPages: [
+      "corporate-video",
+      "associations",
+      "nonprofit-directors",
+      "event-coordinators",
+      "political-campaigns",
+      "pr-firms",
+      "northern-virginia",
+    ],
     industries: ["medical", "saas"],
-    articles: ["nonprofit-video-fundraising", "internal-communications-video-guide"],
+    articles: [
+      "how-to-compare-video-production-quotes",
+      "conference-video-coverage-guide",
+      "nonprofit-video-fundraising",
+    ],
     faqs: [
       {
+        q: "Is your video production company based in Washington, DC?",
+        a: "No. Our studio is at 815 Porter Street in Richmond, Virginia, about two hours south. We travel to DC for scheduled shoots at roughly $143 round trip, and edit remotely for DC clients at no travel cost.",
+      },
+      {
+        q: "Do you need a permit to film in Washington, DC?",
+        a: "In public space, generally yes. The city's film office issues permits for streets and sidewalks, at $30 per production plus $150 per day per location under the DC Code, and requires a certificate of insurance. Private offices and hotels need only the owner's permission.",
+      },
+      {
+        q: "Can you film on the National Mall?",
+        a: "Yes, with planning. The Mall is National Park Service land and some areas, such as inside parts of the memorials, are off limits to filming. A 2025 federal law exempts certain crews of fewer than six from permits, but the park's page still asks for one, so we get the answer in writing first.",
+      },
+      {
         q: "Can you get an aerial shot of the Capitol or the Mall?",
-        a: "Not by drone — flight is prohibited citywide under the Special Flight Rules Area. The alternatives are rooftop or elevated interior positions with building permission, or licensed stock, and both need deciding at pre-production rather than on the day.",
+        a: "Not realistically by drone. Flying there takes an FAA and TSA waiver with a strong justification. We plan a rooftop or high window with building permission, or license existing aerial footage, and decide which before the shoot.",
       },
       {
-        q: "How long does an NPS filming permit take?",
-        a: "Plan on weeks, not days, and more for anything on the Mall in peak season. Permit coordination is $150 per permit, and the realistic advice is to design the shoot so the permitted location is not the only thing that makes it work.",
+        q: "How far ahead should we book a DC shoot?",
+        a: "Two to three weeks is comfortable for an office or hotel. Allow more when a permit, a federal building or a well-known landmark is involved, because those timelines belong to the agency and not to us.",
       },
       {
-        q: "Can you cover a press conference or hearing same-day?",
-        a: "Yes, with access arranged in advance. Social cuts can be out within the hour and broadcast-spec assets the same day at a 50% rush, which is what a news cycle actually requires.",
+        q: "Can you cover a DC press conference and deliver the same day?",
+        a: "Yes, if access is arranged beforehand and our schedule allows. Same-day delivery adds 50% to the project. Tell us which outlets or platforms will use the files so that they are exported correctly the first time.",
       },
     ],
   },

@@ -223,7 +223,7 @@ export const LOCAL_AUDIENCE_PAGES: LandingPage[] = [
     ],
     rateIds: ["evtessentials", "evtstory", "evtspotlight", "interview", "testimonial", "evtsameday"],
     relatedWork: ["vpap", "ccwa"],
-    relatedPages: ["event-coordinators", "livestream-production", "testimonial-videos", "richmond-va"],
+    relatedPages: ["washington-dc", "event-coordinators", "livestream-production", "testimonial-videos", "richmond-va"],
     articles: ["conference-video-coverage-guide", "hybrid-event-video-guide"],
     faqs: [
       {

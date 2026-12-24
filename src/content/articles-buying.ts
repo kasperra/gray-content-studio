@@ -165,7 +165,7 @@ export const BUYING_ARTICLES: BlogPost[] = [
       { q: "Should I tell a production company my budget?", a: "A range is helpful, because it lets them propose something realistic. If you worry it will set the price, ask for published or itemized rates first and share your range afterward." },
       { q: "What deposit is normal for video production?", a: "Half up front is common, with the balance due on delivery. The deposit reserves the crew and dates. Be careful with anyone who asks for the full amount before a shoot has been scheduled." },
     ],
-    related: ["video-production", "advertising-managers", "financial-firms"],
+    related: ["washington-dc", "video-production", "advertising-managers", "financial-firms"],
     articles: ["how-much-does-video-production-cost", "how-to-write-a-video-production-brief"],
   },
 
@@ -346,7 +346,7 @@ export const BUYING_ARTICLES: BlogPost[] = [
       { q: "Can conference recordings be used for continuing education?", a: "Often, though the accrediting body sets the rules. They may require full unedited sessions, attendance checks or captions, so read the requirements before deciding which rooms are recorded." },
       { q: "How soon can attendees see a recap?", a: "Same-day social selects are available for $200. A considered 60 to 90 second recap normally arrives with the gallery, three to five business days after the event." },
     ],
-    related: ["associations", "event-coordinators", "livestream-production", "corporate-communications"],
+    related: ["washington-dc", "associations", "event-coordinators", "livestream-production", "corporate-communications"],
     articles: ["hybrid-event-video-guide", "event-content-checklist"],
   },
 

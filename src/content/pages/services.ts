@@ -87,7 +87,7 @@ export const SERVICE_PAGES: LandingPage[] = [
     ],
     rateIds: ["videohalf", "videofull", "advedit", "colorgrade", "commercial", "brandstory"],
     relatedWork: ["exxonmobil", "dominion-energy", "ll-flooring"],
-    relatedPages: ["commercial-production", "brand-films", "video-editing", "social-media-video", "richmond-va"],
+    relatedPages: ["washington-dc", "commercial-production", "brand-films", "video-editing", "social-media-video", "richmond-va"],
     industries: ["contractors", "medical", "saas"],
     articles: ["how-much-does-video-production-cost", "video-production-process-explained"],
     faqs: [
@@ -330,7 +330,7 @@ export const SERVICE_PAGES: LandingPage[] = [
     ],
     rateIds: ["videofull", "secondcam", "teleprompter", "interview", "captions", "subtitles"],
     relatedWork: ["exxonmobil", "dominion-energy", "anthem"],
-    relatedPages: ["brand-films", "recruitment-videos", "training-videos", "livestream-production", "corporate-communications"],
+    relatedPages: ["washington-dc", "brand-films", "recruitment-videos", "training-videos", "livestream-production", "corporate-communications"],
     industries: ["medical", "saas"],
     articles: ["video-production-process-explained", "internal-communications-video-guide"],
     faqs: [
@@ -1383,7 +1383,7 @@ export const SERVICE_PAGES: LandingPage[] = [
     ],
     rateIds: ["livestream", "secondcam", "audio", "lighting", "advedit", "captions"],
     relatedWork: ["zohran-mamdani", "exxonmobil", "ccwa"],
-    relatedPages: ["corporate-video", "podcast-production", "event-coordinators", "nonprofit-directors", "video-production"],
+    relatedPages: ["washington-dc", "corporate-video", "podcast-production", "event-coordinators", "nonprofit-directors", "video-production"],
     industries: ["medical", "saas"],
     articles: ["hybrid-event-video-guide", "internal-communications-video-guide"],
     faqs: [

@@ -147,7 +147,7 @@ export const AUDIENCE_PAGES: LandingPage[] = [
     ],
     rateIds: ["evtessentials", "evtstory", "evtspotlight", "evtsameday", "evtheadshots", "evtdrone"],
     relatedWork: ["ccwa", "exxonmobil", "vpap"],
-    relatedPages: ["wedding-planners", "nonprofit-directors", "venue-managers", "livestream-production", "corporate-communications"],
+    relatedPages: ["washington-dc", "wedding-planners", "nonprofit-directors", "venue-managers", "livestream-production", "corporate-communications"],
     industries: ["restaurants", "medical"],
     articles: ["event-content-checklist", "hybrid-event-video-guide"],
     faqs: [
@@ -517,7 +517,7 @@ export const AUDIENCE_PAGES: LandingPage[] = [
     ],
     rateIds: ["videohalf", "interview", "audio", "livestream", "captions", "advedit"],
     relatedWork: ["zohran-mamdani", "vpap", "anthem"],
-    relatedPages: ["corporate-communications", "political-campaigns", "livestream-production", "ad-agencies", "nonprofit-directors"],
+    relatedPages: ["washington-dc", "corporate-communications", "political-campaigns", "livestream-production", "ad-agencies", "nonprofit-directors"],
     industries: ["medical", "saas"],
     articles: ["internal-communications-video-guide", "hybrid-event-video-guide"],
     faqs: [
@@ -591,7 +591,7 @@ export const AUDIENCE_PAGES: LandingPage[] = [
     ],
     rateIds: ["evtstory", "videofull", "interview", "brandstory", "captions", "evtsameday"],
     relatedWork: ["vpap", "ccwa", "visit-tappahannock"],
-    relatedPages: ["event-coordinators", "testimonial-videos", "livestream-production", "pr-firms", "richmond-va"],
+    relatedPages: ["washington-dc", "event-coordinators", "testimonial-videos", "livestream-production", "pr-firms", "richmond-va"],
     industries: ["medical"],
     articles: ["nonprofit-video-fundraising", "event-content-checklist"],
     faqs: [
@@ -1521,7 +1521,7 @@ export const AUDIENCE_PAGES: LandingPage[] = [
     ],
     rateIds: ["videohalf", "secondcam", "livestream", "advedit", "captions", "evtreel"],
     relatedWork: ["zohran-mamdani", "michael-blake", "vpap"],
-    relatedPages: ["pr-firms", "nonprofit-directors", "livestream-production", "event-coordinators", "richmond-va"],
+    relatedPages: ["washington-dc", "pr-firms", "nonprofit-directors", "livestream-production", "event-coordinators", "richmond-va"],
     industries: [],
     articles: ["internal-communications-video-guide", "event-content-checklist"],
     faqs: [
@@ -1801,7 +1801,7 @@ export const AUDIENCE_PAGES: LandingPage[] = [
     ],
     rateIds: ["videohalf", "teleprompter", "motion", "captions", "subtitles", "livestream"],
     relatedWork: ["exxonmobil", "dominion-energy", "anthem"],
-    relatedPages: ["corporate-video", "hr-recruiting", "pr-firms", "livestream-production", "training-videos"],
+    relatedPages: ["washington-dc", "corporate-video", "hr-recruiting", "pr-firms", "livestream-production", "training-videos"],
     industries: ["medical", "saas"],
     articles: ["internal-communications-video-guide", "hybrid-event-video-guide"],
     faqs: [
