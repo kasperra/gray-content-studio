@@ -665,7 +665,7 @@ export const AUDIENCE_PAGES: LandingPage[] = [
     ],
     rateIds: ["realestate", "photoedit", "videohalf", "drone", "evtreel", "brandstory"],
     relatedWork: ["ll-flooring", "visit-tappahannock"],
-    relatedPages: ["real-estate-video", "drone-video", "property-managers", "headshots", "short-pump-va"],
+    relatedPages: ["home-builders", "real-estate-video", "drone-video", "property-managers", "headshots", "short-pump-va"],
     industries: ["real-estate"],
     articles: ["real-estate-video-guide", "drone-video-what-to-know"],
     faqs: [
@@ -887,7 +887,7 @@ export const AUDIENCE_PAGES: LandingPage[] = [
     ],
     rateIds: ["igreel", "tiktok", "lifestylephoto", "photoedit", "calendar", "reeledit"],
     relatedWork: ["visit-tappahannock", "essential-elements"],
-    relatedPages: ["social-media-video", "social-media-management", "photography", "venue-managers", "richmond-va"],
+    relatedPages: ["breweries-wineries", "social-media-video", "social-media-management", "photography", "venue-managers", "richmond-va"],
     industries: ["restaurants"],
     articles: ["restaurant-video-marketing", "social-media-content-calendar-guide"],
     faqs: [

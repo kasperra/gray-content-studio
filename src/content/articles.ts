@@ -2,7 +2,7 @@
    ARTICLES — /blog/<slug>
 
    This file owns the BlogPost type as well as the posts, and it
-   imports nothing. content/site.ts re-exports both so every
+   imports only articles-buying.ts, which takes its type back. content/site.ts re-exports both so every
    existing import keeps working; the dependency runs one way only
    (site → articles), which is what keeps a cycle impossible.
 
@@ -23,6 +23,8 @@
      A pricing article with no modified date reads as stale whether
      or not it is.
    ============================================================ */
+
+import { BUYING_ARTICLES } from "./articles-buying";
 
 export type ArticleBlock =
   | { kind: "h2"; text: string }
@@ -64,7 +66,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-06-15",
     updated: "2026-12-01",
     category: "Pricing",
-    readMinutes: 7,
+    readMinutes: 3,
     question: "How much does video production cost?",
     answer:
       "Professional video production costs $500 for a half-day shoot and $900 for a full day, with editing at $75 to $125 per hour. Finished pieces: a product demo $300, a testimonial $250, an edited long-form YouTube video $600, a 30 to 60 second commercial $1,500, and a brand film $3,800. Monthly social content packages start at $1,400 and full commercial campaigns at $6,500.",
@@ -154,7 +156,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-05-20",
     updated: "2026-12-01",
     category: "Strategy",
-    readMinutes: 6,
+    readMinutes: 3,
     question: "What is a brand film and why does a business need one?",
     answer:
       "A brand film is a two-to-three minute story video about who a company is and why it exists, as opposed to a commercial, which sells a specific offer. Businesses need one because buyers research before they make contact, and film demonstrates competence that text can only claim. One production serves the homepage, the sales deck, pre-roll, and a dozen social cutdowns, from $3,800.",
@@ -225,7 +227,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-04-10",
     updated: "2026-12-01",
     category: "Social Media",
-    readMinutes: 6,
+    readMinutes: 2,
     question: "How do you produce short-form video consistently without burning out?",
     answer:
       "Batch it. One well-planned half-day shoot yields eight to twelve finished pieces when it is shot with the edit in mind — multiple setups, varied framings, and hooks captured deliberately rather than hoped for in the edit. That converts posting from a weekly scramble into a calendar task. A monthly package at $1,400 covers the shoot plus four to eight finished pieces.",
@@ -300,7 +302,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-11-02",
     updated: "2026-12-01",
     category: "Process",
-    readMinutes: 7,
+    readMinutes: 3,
     question: "What are the stages of video production?",
     answer:
       "Six: discovery, strategy and scripting, pre-production, production, post-production, and delivery. Discovery and strategy take one to two weeks, pre-production one to two, production is usually a single day, post-production one to three weeks including a revision round, and delivery a few days. A social package runs one to two weeks from shoot; a commercial with full pre-production takes four to six weeks.",
@@ -381,7 +383,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-10-18",
     updated: "2026-12-01",
     category: "Pricing",
-    readMinutes: 6,
+    readMinutes: 3,
     question: "How much does video editing cost per hour?",
     answer:
       "Video editing costs $75 per hour for straightforward assembly and $125 per hour for advanced work involving multicam, motion graphics, or heavy restructuring. Flat-rate deliverables: a reel or TikTok edit $75, a short-form version $50, a podcast episode $350, and an edited long-form YouTube video $600. Finishing is separate: color correction $100, grading $150, audio cleanup $75, sound design $100, captions $50.",
@@ -462,7 +464,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-09-26",
     updated: "2026-12-01",
     category: "Strategy",
-    readMinutes: 7,
+    readMinutes: 3,
     question: "What makes a video ad convert?",
     answer:
       "The first second. With targeting increasingly automated, the hook is what selects the audience, so performance comes from having many distinct openings on a consistent body rather than one polished film. Plan eight to fifteen variants per concept, put the product on screen before the brand, burn in captions because the sound is off, and test UGC-style framing against studio polish on cold traffic.",
@@ -525,7 +527,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     related: ["advertising-managers", "commercial-production", "ecommerce-brands", "product-videos"],
-    articles: ["product-video-that-sells", "short-form-video-strategy-2026"],
+    articles: ["commercial-length-15-30-60-seconds", "product-video-that-sells", "short-form-video-strategy-2026"],
   },
   {
     slug: "explainer-video-guide",
@@ -535,7 +537,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-09-08",
     updated: "2026-12-01",
     category: "Strategy",
-    readMinutes: 6,
+    readMinutes: 2,
     question: "How long should an explainer video be and what should it cost?",
     answer:
       "Sixty to ninety seconds. Past two minutes, completion rates fall off sharply for viewers who do not yet know they need you. Structure it as problem in the first five seconds, product named by second fifteen, how it works in three steps, one proof point, one call to action. A fully animated explainer typically costs $1,800 to $3,500; live action starts around $1,500.",
@@ -602,7 +604,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-08-22",
     updated: "2026-12-01",
     category: "Process",
-    readMinutes: 6,
+    readMinutes: 2,
     question: "How long should an internal communications video be?",
     answer:
       "Under 90 seconds for most internal messages, and under 30 for digital signage or a chat channel. Internal video competes with the inbox, not with television, so specificity and brevity beat production value. Lead with the decision, say who it affects, say what happens next, and stop. Build messages as a series on a consistent template rather than as one-off films.",
@@ -673,7 +675,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-08-04",
     updated: "2026-12-01",
     category: "Strategy",
-    readMinutes: 5,
+    readMinutes: 2,
     question: "What should a product video show?",
     answer:
       "Five things: scale against a hand or known object, texture close enough to judge material, the mechanism actually working, the product in genuine use, and everything that arrives in the box. Those answer the questions buyers hesitate on and the complaints your one-star reviews already name. A finished product demo is $300 and product filming is $100 per item.",
@@ -735,7 +737,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-07-19",
     updated: "2026-12-01",
     category: "Process",
-    readMinutes: 6,
+    readMinutes: 2,
     question: "Do you need a license for commercial drone video?",
     answer:
       "Yes. Commercial drone flight in the United States requires an FAA Part 107 remote pilot certificate, and flights in controlled airspace require authorization, usually through LAANC. Hiring an uncertified operator for paid work puts liability on the business that commissioned it, not only on the pilot. Standard aerial costs $300 per project and FPV $500.",
@@ -790,7 +792,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     related: ["drone-video", "real-estate-video", "realtors", "washington-dc"],
-    articles: ["real-estate-video-guide", "video-production-process-explained"],
+    articles: ["richmond-va-filming-permits", "real-estate-video-guide", "video-production-process-explained"],
   },
 
   {
@@ -801,7 +803,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-07-01",
     updated: "2026-12-01",
     category: "Strategy",
-    readMinutes: 6,
+    readMinutes: 2,
     question: "Is video worth it for real estate listings?",
     answer:
       "For the listing, video helps; for winning the listing, it is decisive. Sellers choose the agent whose marketing looks best at the appointment, which makes an agent brand film and a consistent listing package higher-return than any single property video. Property photography is $250, aerials $300, a half-day tour shoot $500, and vertical reels $175 each.",
@@ -873,7 +875,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-06-28",
     updated: "2026-12-01",
     category: "Process",
-    readMinutes: 6,
+    readMinutes: 2,
     question: "What do you need to start a video podcast?",
     answer:
       "Two or three locked-off cameras, a dedicated audio recorder with a microphone per speaker rather than in-camera sound, a documented lighting setup, and a publishing commitment you intend to keep. Budget $350 per episode for editing and $75 per clip; most shows order three to five clips an episode, because clips are how anyone discovers a podcast.",
@@ -947,7 +949,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-06-05",
     updated: "2026-12-01",
     category: "Process",
-    readMinutes: 5,
+    readMinutes: 2,
     question: "How much do professional headshots cost and how should you prepare?",
     answer:
       "Professional headshots are $100 per person, with additional retouching at $10 per image and an on-site station at an event $250. Each person needs ten to fifteen minutes for three usable looks. Prepare by wearing solid mid-tones with sleeves, bringing a second option, and treating it as the outfit you would wear to meet an important client.",
@@ -1013,7 +1015,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-05-11",
     updated: "2026-12-01",
     category: "Social Media",
-    readMinutes: 6,
+    readMinutes: 2,
     question: "How do you build a social media content calendar?",
     answer:
       "Start from three to five content pillars, each with a repeatable format rather than a one-off idea. Set a cadence production can sustain — three to five posts a week beats daily abandoned in month one. Map it to real business events: seasons, launches, hiring pushes, quiet months. Then book one shoot day a month and shoot against the whole month's list. Calendar planning is $300 a month.",
@@ -1079,7 +1081,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-04-24",
     updated: "2026-12-01",
     category: "Process",
-    readMinutes: 6,
+    readMinutes: 2,
     question: "What does a hybrid event livestream need?",
     answer:
       "A wired internet drop with tested upload speed, audio taken from the house board with an independent backup recorder, multicam switching, slides keyed in as a clean source rather than filmed off a screen, and a local full-quality recording running in parallel. Stream setup is $500 plus crew; a typical half-day single-room webcast runs $1,400 to $2,500.",
@@ -1146,7 +1148,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-03-30",
     updated: "2026-12-01",
     category: "Process",
-    readMinutes: 6,
+    readMinutes: 2,
     question: "What should be photographed at a corporate event?",
     answer:
       "Six categories: key program moments from the run of show, guest candids showing the room as it felt, details and decor the team spent months on, sponsor activations and signage per tier, speaker and award coverage, and the VIPs named in advance. Add a same-day social select set when the content needs to post while the event is still news.",
@@ -1213,7 +1215,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-03-12",
     updated: "2026-12-01",
     category: "Strategy",
-    readMinutes: 6,
+    readMinutes: 2,
     question: "What kind of nonprofit video raises the most money?",
     answer:
       "A single beneficiary story, two to three minutes, specific enough that a donor pictures one person rather than a population. It consistently outperforms organizational overview films, because giving is triggered by identifiable need rather than scale. Budget one $900 shoot day, screen it at the gala, then cut a 60-second year-end appeal and three vertical clips from the same footage.",
@@ -1279,7 +1281,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-02-20",
     updated: "2026-12-01",
     category: "Social Media",
-    readMinutes: 5,
+    readMinutes: 2,
     question: "What kind of video content fills restaurant tables?",
     answer:
       "Short vertical video of food being made and plated, posted consistently. Diners decide with their eyes on Instagram, TikTok, and Google hours before choosing a table, and appetite is a texture-and-sound response rather than a cinematography one. One half-day shoot a month from $1,400 produces four to eight reels plus stills, timed to menu changes and seasons.",
@@ -1341,7 +1343,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "2026-01-28",
     updated: "2026-12-01",
     category: "Strategy",
-    readMinutes: 5,
+    readMinutes: 2,
     question: "What video should a contractor or home-service business produce?",
     answer:
       "A completion-day job-site package: an aerial before-and-after from the same position, a short walkthrough of the finished work, crew-at-work footage, and a homeowner testimonial. One visit produces a month of content and a permanent proof asset. A half-day shoot is $500, drone footage $300, and a finished testimonial $250.",
@@ -1399,6 +1401,8 @@ export const BLOG_POSTS: BlogPost[] = [
     related: ["chesterfield-va", "testimonial-videos", "drone-video", "midlothian-va"],
     articles: ["real-estate-video-guide", "why-every-business-needs-a-brand-film"],
   },
+
+  ...BUYING_ARTICLES,
 ];
 
 export function getBlogPost(slug: string) {

@@ -77,6 +77,16 @@ export const HUB_GROUPS: Record<LandingKind, HubGroup[]> = {
       slugs: ["realtors", "property-managers", "hr-recruiting", "restaurant-owners", "gyms-studios"],
     },
     {
+      title: "Regulated and professional",
+      note: "Work where a reviewer, a release or a safety rule shapes the shoot before the camera does.",
+      slugs: ["law-firms", "financial-firms", "senior-living", "schools-colleges", "associations"],
+    },
+    {
+      title: "Makers and builders",
+      note: "Businesses whose best proof is the work itself, often only filmable at one moment.",
+      slugs: ["manufacturers", "home-builders", "breweries-wineries"],
+    },
+    {
       title: "Products and software",
       note: "Creative judged on conversion, and product video that has to survive a roadmap.",
       slugs: ["ecommerce-brands", "amazon-sellers", "startup-founders", "saas-marketers"],

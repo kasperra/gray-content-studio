@@ -24,7 +24,7 @@ const ORG_JSONLD = {
       url: SITE_URL,
       description:
         "Video production, editing, and 2D animation studio for Fortune 500 brands, campaigns, and creators.",
-      logo: `${SITE_URL}/img/iheart.jpg`,
+      logo: `${SITE_URL}/icon.png`,
     },
     {
       /* A LocalBusiness with no address is the most common reason a local

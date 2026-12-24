@@ -83,7 +83,7 @@ export const LOCATION_PAGES: LandingPage[] = [
     rateIds: ["videohalf", "videofull", "photoaddon", "drone", "advedit", "evtessentials"],
     relatedWork: ["dominion-energy", "vpap", "ccwa"],
     relatedPages: [
-      "video-production",
+      "law-firms", "associations", "video-production",
       "henrico-va",
       "chesterfield-va",
       "short-pump-va",
@@ -91,7 +91,7 @@ export const LOCATION_PAGES: LandingPage[] = [
       "petersburg-va",
     ],
     industries: ["restaurants", "medical", "contractors"],
-    articles: ["how-much-does-video-production-cost", "video-production-process-explained"],
+    articles: ["richmond-va-filming-permits", "how-much-does-video-production-cost", "video-production-process-explained"],
     faqs: [
       {
         q: "Are you actually based in Richmond?",
@@ -237,7 +237,7 @@ export const LOCATION_PAGES: LandingPage[] = [
     ],
     rateIds: ["videohalf", "drone", "testimonial", "interview", "reeledit", "evtreel"],
     relatedWork: ["ll-flooring", "visit-tappahannock"],
-    relatedPages: ["richmond-va", "midlothian-va", "testimonial-videos", "drone-video", "social-media-video"],
+    relatedPages: ["home-builders", "manufacturers", "richmond-va", "midlothian-va", "testimonial-videos", "drone-video", "social-media-video"],
     industries: ["contractors", "automotive", "gyms"],
     articles: ["contractor-video-marketing", "drone-video-what-to-know"],
     faqs: [
@@ -381,7 +381,7 @@ export const LOCATION_PAGES: LandingPage[] = [
     ],
     rateIds: ["videohalf", "secondcam", "livestream", "teleprompter", "headshots", "captions"],
     relatedWork: ["dominion-energy", "exxonmobil", "anthem"],
-    relatedPages: ["henrico-va", "richmond-va", "corporate-video", "corporate-communications", "livestream-production"],
+    relatedPages: ["financial-firms", "henrico-va", "richmond-va", "corporate-video", "corporate-communications", "livestream-production"],
     industries: ["medical", "saas"],
     articles: ["internal-communications-video-guide", "hybrid-event-video-guide"],
     faqs: [
@@ -453,7 +453,7 @@ export const LOCATION_PAGES: LandingPage[] = [
     ],
     rateIds: ["videohalf", "testimonial", "lifestylephoto", "realestate", "drone", "igreel"],
     relatedWork: ["ll-flooring", "essential-elements"],
-    relatedPages: ["chesterfield-va", "richmond-va", "testimonial-videos", "real-estate-video", "social-media-video"],
+    relatedPages: ["home-builders", "chesterfield-va", "richmond-va", "testimonial-videos", "real-estate-video", "social-media-video"],
     industries: ["medical", "contractors", "real-estate"],
     articles: ["contractor-video-marketing", "headshot-session-guide"],
     faqs: [
@@ -597,7 +597,7 @@ export const LOCATION_PAGES: LandingPage[] = [
     ],
     rateIds: ["videofull", "interview", "audio", "drone", "advedit", "captions"],
     relatedWork: ["ccwa", "dominion-energy", "exxonmobil"],
-    relatedPages: ["richmond-va", "chesterfield-va", "recruitment-videos", "corporate-video", "nonprofit-directors"],
+    relatedPages: ["manufacturers", "richmond-va", "chesterfield-va", "recruitment-videos", "corporate-video", "nonprofit-directors"],
     industries: ["contractors", "medical"],
     articles: ["internal-communications-video-guide", "nonprofit-video-fundraising"],
     faqs: [
@@ -669,7 +669,7 @@ export const LOCATION_PAGES: LandingPage[] = [
     ],
     rateIds: ["videohalf", "evtstory", "lifestylephoto", "drone", "permit", "evtreel"],
     relatedWork: ["visit-tappahannock", "essential-elements"],
-    relatedPages: ["hampton-roads", "richmond-va", "venue-managers", "wedding-planners", "event-coordinators"],
+    relatedPages: ["breweries-wineries", "hampton-roads", "richmond-va", "venue-managers", "wedding-planners", "event-coordinators"],
     industries: ["restaurants", "real-estate"],
     articles: ["event-content-checklist", "real-estate-video-guide"],
     faqs: [
@@ -741,7 +741,7 @@ export const LOCATION_PAGES: LandingPage[] = [
     ],
     rateIds: ["videofull", "lifestylephoto", "drone", "overnight", "igreel", "colorgrade"],
     relatedWork: ["visit-tappahannock", "gigantic", "essential-elements"],
-    relatedPages: ["richmond-va", "fredericksburg-va", "restaurant-owners", "startup-founders", "drone-video"],
+    relatedPages: ["breweries-wineries", "richmond-va", "fredericksburg-va", "restaurant-owners", "startup-founders", "drone-video"],
     industries: ["restaurants", "real-estate", "saas"],
     articles: ["restaurant-video-marketing", "drone-video-what-to-know"],
     faqs: [
