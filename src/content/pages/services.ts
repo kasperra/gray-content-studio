@@ -170,7 +170,7 @@ export const SERVICE_PAGES: LandingPage[] = [
     relatedWork: ["exxonmobil", "1md-nutrition", "anthem"],
     relatedPages: ["brand-films", "video-production", "social-media-video", "advertising-managers", "marketing-directors"],
     industries: ["ecommerce", "automotive", "restaurants"],
-    articles: ["commercial-length-15-30-60-seconds", "how-much-does-video-production-cost", "video-ad-creative-that-converts"],
+    articles: ["video-production-process-explained", "commercial-length-15-30-60-seconds", "how-much-does-video-production-cost", "video-ad-creative-that-converts"],
     faqs: [
       {
         q: "What is the difference between a commercial and a brand film?",

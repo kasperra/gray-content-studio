@@ -294,85 +294,192 @@ export const BLOG_POSTS: BlogPost[] = [
     articles: ["social-media-content-calendar-guide", "video-ad-creative-that-converts"],
   },
 
+  /* Three phases, seven steps. The seven match PROCESS_STEPS in site.ts, so
+     this and /process never give two different counts. The cost example adds
+     up from modules/pricing/data.ts: 650 + 1,250 + 1,920 = 3,820. */
   {
     slug: "video-production-process-explained",
-    title: "The Video Production Process, Step by Step",
+    title: "Video Production Process: 3 Phases, 7 Steps, Real Costs",
     description:
-      "What actually happens between signing off on a video and receiving the files — the six stages, who does what, how long each takes, and where projects go wrong.",
+      "The video production process explained: the three phases, the seven steps inside them, who does what, a week-by-week schedule, and what each phase costs on a real budget.",
     date: "2026-11-02",
-    updated: "2026-12-01",
+    updated: "2026-12-23",
     category: "Process",
-    readMinutes: 3,
-    question: "What are the stages of video production?",
+    readMinutes: 5,
+    question: "What is the video production process?",
     answer:
-      "Six: discovery, strategy and scripting, pre-production, production, post-production, and delivery. Discovery and strategy take one to two weeks, pre-production one to two, production is usually a single day, post-production one to three weeks including a revision round, and delivery a few days. A social package runs one to two weeks from shoot; a commercial with full pre-production takes four to six weeks.",
+      "The video production process has three phases: pre-production, where the video is planned; production, where it is filmed; and post-production, where it is edited and delivered. Inside those are seven steps: discovery, strategy and script, planning, filming, editing, delivery and distribution. Most business videos take three to six weeks, with only a day or two of filming.",
     blocks: [
+      { kind: "h2", text: "The three phases at a glance" },
+      {
+        kind: "table",
+        caption: "The three phases of video production",
+        head: ["Phase", "What happens", "Typical time"],
+        rows: [
+          ["Pre-production", "Goal, script, plan", "1 to 3 weeks"],
+          ["Production", "Filming", "1 to 2 days"],
+          ["Post-production", "Edit, review, deliver", "1 to 3 weeks"],
+        ],
+      },
       {
         kind: "p",
-        text: "Most first-time buyers of video are surprised by the same thing: how little of the work is filming. A one-day shoot sits inside a four-to-six week process, and the stages before and after the camera are where the project is actually won or lost.",
+        text: "People buying their first video are often surprised by how little of it is filming. The camera is out for a day. The weeks on either side decide whether that day was worth paying for.",
       },
-      { kind: "h2", text: "1. Discovery — one short call" },
+
+      { kind: "h2", text: "Phase 1: Pre-production" },
       {
         kind: "p",
-        text: "A conversation about the business outcome, the audience, and the channels. Not about camera bodies. The output is a shared definition of what success means, which is what every later decision gets measured against.",
+        text: "Pre-production is everything that happens before filming. Changes here cost a conversation. The same changes after the shoot can cost another shoot.",
       },
-      { kind: "h2", text: "2. Strategy and script — where changes are free" },
+      { kind: "h3", text: "Step 1. Discovery" },
       {
         kind: "p",
-        text: "Concepts, formats, platforms, and a written deliverable list, priced before anything is shot. Script writing is $150 and advanced script writing $350. This is the only stage where a change costs nothing, which is exactly why it is the stage clients are most tempted to rush.",
+        text: "Agree on what the video is for, who will watch it and where. You should come out of this step able to finish one sentence: after watching, this person will do this thing. If you cannot, it is too early to write a script.",
       },
-      { kind: "h2", text: "3. Pre-production — the stage that prevents the expensive surprises" },
+      { kind: "h3", text: "Step 2. Strategy and script" },
+      {
+        kind: "p",
+        text: "The idea becomes words and a list of files. For an interview-led video the script is a set of questions and the points each answer has to reach. Read any script aloud with a timer, because a page that looks short usually runs long. Script writing is $150, or $350 for complex subjects.",
+      },
+      { kind: "h3", text: "Step 3. Planning the shoot" },
       {
         kind: "ul",
         items: [
-          "Locations scouted at $150 each, and permits coordinated at $150 where required",
-          "Talent coordinated at $75 per person, casting at $300 if needed",
-          "Shot list built backwards from the deliverable manifest, not forwards from the idea",
-          "Schedule, call sheet, equipment plan, and the airspace question for any aerial",
+          "Shot list, built backwards from the finished videos you need",
+          "Locations checked for light, noise, power and parking",
+          "Permits, insurance certificates and building access",
+          "People booked into time slots, with releases signed",
+          "A running order for the day, and a plan for bad weather",
         ],
       },
-      { kind: "h2", text: "4. Production — the one day everything else protects" },
+
+      { kind: "h2", text: "Phase 2: Production" },
+      { kind: "h3", text: "Step 4. Filming" },
       {
         kind: "p",
-        text: "A full day is $900, a half day $500. Redundancy matters more than gear: two cameras so a safety cut exists, audio to a separate recorder so a lavalier failure does not cost a reshoot, and a shot list checked off rather than remembered. The most expensive hour in any project is the one with a crew standing in your building, which is why the manifest exists.",
+        text: "Production is the shoot itself: capturing the interviews, action, sound and extra footage, called b-roll, that the edit will need. Expect about 45 minutes of setup before the first shot. A half day is $500 and a full day $900.",
       },
-      { kind: "h2", text: "5. Post-production — assembly, then finishing" },
       {
         kind: "p",
-        text: "Editing bills at $75 to $125 per hour. The first cut is an argument about structure; the revision round is where the notes land. Finishing — color correction $100, grading $150, audio cleanup $75, sound design $100, captions $50 — is what separates a cut that reads as professional from one that reads as footage.",
+        text: "Your job on the day is to have people in place on time and one person available who can make decisions. Before the crew packs up, go through the shot list together. It is the last cheap moment to notice that something is missing.",
       },
-      { kind: "h2", text: "6. Delivery — in every format the channels need" },
+
+      { kind: "h2", text: "Phase 3: Post-production" },
+      { kind: "h3", text: "Step 5. Editing" },
       {
         kind: "p",
-        text: "Masters plus platform versions: vertical conversions $35, 4K export $20, short-form versions $50. Deliverables arrive through a review room with version history rather than as a folder of files, and a one-year project archive is $50 — which is the line item nobody thinks about until the year they need to revise something.",
+        text: "Editing happens in two passes. The first cut settles the story: what is said, in what order, and how long it runs. Only once that is agreed do color, sound, music and graphics go on. Comment on structure in the first pass, since moving a scene after the finishing work means doing that work twice.",
       },
-      { kind: "h2", text: "Where projects actually go wrong" },
+      { kind: "h3", text: "Step 6. Review and delivery" },
+      {
+        kind: "p",
+        text: "Collect everyone's notes into one list, with timestamps, and send it once. After the changes you receive the main video plus each version you planned, such as vertical cuts, captioned files and shorter edits.",
+      },
+      { kind: "h3", text: "Step 7. Distribution" },
+      {
+        kind: "p",
+        text: "Put the video where the person from step 1 will see it, which might be a homepage, a sales email or a paid campaign. Decide this before filming, because a video made for a website and one made for a phone are framed differently from the start.",
+      },
+
+      { kind: "h2", text: "What each phase costs: a worked example" },
+      {
+        kind: "p",
+        text: "This is a two-minute company video with one full shoot day, priced line by line from our public rate card.",
+      },
+      {
+        kind: "table",
+        caption: "Cost of a two-minute company video by phase",
+        head: ["Phase", "What is in it", "Cost"],
+        rows: [
+          ["Pre-production", "Strategy, script, shot list, scouting", "$650"],
+          ["Production", "Full day, lighting, audio", "$1,250"],
+          ["Post-production", "12 hours of editing, finishing, 2 verticals", "$1,920"],
+          ["Total", "", "$3,820"],
+        ],
+      },
+      {
+        kind: "p",
+        text: "Half the money is spent after the camera has gone home. That is why a quote that only mentions a day rate tells you very little, and why cutting the planning to save $650 is usually the wrong saving.",
+      },
+
+      { kind: "h2", text: "An example five-week schedule" },
+      {
+        kind: "table",
+        caption: "Example video production schedule by week",
+        head: ["Week", "Production team", "You"],
+        rows: [
+          ["1", "Discovery, concept", "Share goal and examples"],
+          ["2", "Script, shot list", "Approve the script"],
+          ["3", "Scouting, then filming", "Book people and rooms"],
+          ["4", "First cut", "Send one list of notes"],
+          ["5", "Finishing, all versions", "Final approval, publish"],
+        ],
+      },
+      {
+        kind: "p",
+        text: "Simple social videos move faster, often one to two weeks after the shoot. Commercials with casting, permits or several locations take four to six weeks. In most projects the longest delay is a wait for approval, so put those dates in the calendar at the start.",
+      },
+
+      { kind: "h2", text: "Who does what" },
+      {
+        kind: "ul",
+        items: [
+          "Producer: runs the schedule, budget, permits and people",
+          "Director: decides how it looks and gets good performances",
+          "Camera operator: films it, and often lights it on small shoots",
+          "Sound recordist: makes sure every word is usable",
+          "Editor: builds the story, then finishes picture and sound",
+          "You: supply access, facts and one person who can say yes",
+        ],
+      },
+      {
+        kind: "p",
+        text: "On a small business video, one or two people may cover several of these roles. That is normal. What matters is that each job belongs to somebody.",
+      },
+
+      { kind: "h2", text: "Where the process goes wrong" },
       {
         kind: "ol",
         items: [
-          "Approval chains discovered late — six stakeholders appearing after the first cut",
-          "Scope added after the shoot, which cannot be filmed retroactively",
-          "No deliverable manifest, so the vertical version nobody mentioned becomes a crop",
-          "Rush bought to recover a late approval rather than to hit a real deadline",
+          "A senior approver sees the video for the first time at the final cut. Show them the script",
+          "Somebody asks for a vertical version after a shoot framed only for widescreen",
+          "Three people send conflicting notes. Name one person to settle them",
+          "The deadline is set without counting backwards through review time",
         ],
+      },
+      {
+        kind: "note",
+        text: "Planning a video now? Write down the goal, the audience, the deadline and who approves it. With those four lines, any production company can give you a sensible quote.",
       },
     ],
     faqs: [
       {
-        q: "How long does a video project take end to end?",
-        a: "A social content package delivers within one to two weeks of the shoot. Brand films run three to four weeks including revisions. Commercials with full pre-production typically take four to six weeks. Rush at 48 hours is +30% and same day +50%.",
+        q: "What is video production?",
+        a: "Video production is the work of planning, filming and editing a video for a particular purpose. It covers everything from a short social clip made by one person to a commercial with a full crew. The scale changes, but the three phases stay the same.",
+      },
+      {
+        q: "What are the three stages of video production?",
+        a: "Pre-production, production and post-production. The first covers planning and scripting, the second covers filming, and the third covers editing, review and delivery. Some guides list five or seven stages, which are the same work divided more finely.",
+      },
+      {
+        q: "Which stage of video production takes the longest?",
+        a: "Usually post-production or pre-production, at one to three weeks each. Filming is the shortest, often a single day. Waiting for approvals can outlast all of them, which is why one named decision-maker saves so much time.",
+      },
+      {
+        q: "Can you skip pre-production on a small video?",
+        a: "You can shorten it, though not skip it. For a quick social clip it might be twenty minutes agreeing on the point, the opening line and the shots. With no plan at all, those decisions get made during the shoot, when time costs the most.",
       },
       {
         q: "How many revisions are normal?",
-        a: "One round after the first cut is standard, with notes collected as a single list rather than arriving in three waves. Additional rounds at $75 each keep scope predictable in both directions.",
-      },
-      {
-        q: "What do we need to provide?",
-        a: "Access, decisions, and a named approver. Brand guidelines, logos as vector files, any existing footage, and the review chain at kickoff. The single most useful thing a client provides is one person empowered to say yes.",
+        a: "One round after the first cut is standard with us, and each further round is $75. Sending notes as a single list keeps most projects within that. Structural changes should come first, before color and sound are finished.",
       },
     ],
-    related: ["washington-dc", "video-production", "corporate-video", "marketing-directors", "photoshoot-producers"],
-    articles: ["how-much-does-video-production-cost", "internal-communications-video-guide"],
+    related: ["video-production", "corporate-video", "washington-dc", "marketing-directors", "photoshoot-producers"],
+    articles: [
+      "how-to-write-a-video-production-brief",
+      "how-much-does-video-production-cost",
+      "how-to-prepare-for-a-video-shoot",
+    ],
   },
 
   {
