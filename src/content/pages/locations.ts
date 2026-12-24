@@ -1241,6 +1241,7 @@ export const LOCATION_PAGES: LandingPage[] = [
     ],
     industries: ["medical", "saas"],
     articles: [
+      "video-production-process-explained",
       "how-to-compare-video-production-quotes",
       "conference-video-coverage-guide",
       "nonprofit-video-fundraising",

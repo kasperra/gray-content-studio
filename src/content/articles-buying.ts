@@ -66,7 +66,7 @@ export const BUYING_ARTICLES: BlogPost[] = [
       { q: "Should I hire a local video production company?", a: "For anything filmed at your premises, local usually saves money on travel and makes a return visit practical. For animation or editing from existing footage, location makes almost no difference." },
     ],
     related: ["video-production", "marketing-directors", "richmond-va"],
-    articles: ["videographer-vs-production-company", "how-to-compare-video-production-quotes"],
+    articles: ["video-production-process-explained", "videographer-vs-production-company", "how-to-compare-video-production-quotes"],
   },
 
   {
@@ -108,7 +108,7 @@ export const BUYING_ARTICLES: BlogPost[] = [
       { q: "Can I start with a videographer and upgrade later?", a: "Yes. Ask for the original footage from the first job, since a later team can only reuse what you have kept. Filming in 4K with clean audio makes that much more likely to work." },
     ],
     related: ["video-production", "photoshoot-producers", "corporate-video"],
-    articles: ["videographer-day-rate-explained", "how-to-choose-a-video-production-company"],
+    articles: ["video-production-process-explained", "videographer-day-rate-explained", "how-to-choose-a-video-production-company"],
   },
 
   {

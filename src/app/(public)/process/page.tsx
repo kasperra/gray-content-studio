@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PROCESS_STEPS } from "@/content/site";
 import { Container } from "@/components/sections";
 import { Eyebrow, ButtonGold } from "@/components/Buttons";
@@ -23,6 +24,14 @@ export default function ProcessPage() {
           <p className="text-muted text-[1.06rem] max-w-136 mt-5">
             Seven steps, no surprises. You&apos;ll know where your project stands at every moment —
             because clarity is part of the product.
+          </p>
+          <p className="mt-6">
+            <Link
+              href="/blog/video-production-process-explained"
+              className="text-accent text-[0.95rem] font-semibold hover:underline underline-offset-4"
+            >
+              The video production process, with costs and a week-by-week schedule →
+            </Link>
           </p>
         </Container>
       </section>
