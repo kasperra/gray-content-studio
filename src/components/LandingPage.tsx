@@ -21,10 +21,10 @@ import { Reveal } from "@/components/Reveal";
 
    /services/<slug>, /for/<slug> and /locations/<slug> all render
    through this component, the way every seasonal campaign renders
-   through CampaignPage.tsx. Sixty-one pages sharing one layout
+   through CampaignPage.tsx. Every page sharing one layout
    means a structural improvement — a schema fix, a new internal
    link block, a better answer treatment — lands on all of them at
-   once instead of sixty-one times.
+   once instead of page by page.
 
    The page order is deliberate and is the AEO part:
 

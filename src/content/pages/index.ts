@@ -1,6 +1,7 @@
 import type { LandingKind, LandingPage } from "../landing";
 import { SERVICE_PAGES } from "./services";
-import { AUDIENCE_PAGES } from "./audiences";
+import { AUDIENCE_PAGES as CORE_AUDIENCE_PAGES } from "./audiences";
+import { LOCAL_AUDIENCE_PAGES } from "./audiences-local";
 import { LOCATION_PAGES } from "./locations";
 
 /* The one place the three landing families are joined.
@@ -10,6 +11,8 @@ import { LOCATION_PAGES } from "./locations";
    here, so adding a page means adding one object to one array and
    nothing else. The data files never import this module, which keeps
    the dependency one-directional and the cycle impossible. */
+
+const AUDIENCE_PAGES: LandingPage[] = [...CORE_AUDIENCE_PAGES, ...LOCAL_AUDIENCE_PAGES];
 
 export { SERVICE_PAGES, AUDIENCE_PAGES, LOCATION_PAGES };
 export { HUB_GROUPS, type HubGroup } from "./groups";

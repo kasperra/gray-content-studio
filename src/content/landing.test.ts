@@ -7,7 +7,7 @@ import { INDUSTRIES } from "./site";
 import { findService } from "../modules/pricing/data";
 
 /* ============================================================
-   Guards for the sixty-one landing pages and nineteen articles.
+   Guards for the landing pages and articles.
 
    These pages carry prices, cross-links and schema, and they are
    generated from data rather than hand-written, so the failure mode

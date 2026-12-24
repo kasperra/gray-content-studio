@@ -170,7 +170,7 @@ export const SERVICE_PAGES: LandingPage[] = [
     relatedWork: ["exxonmobil", "1md-nutrition", "anthem"],
     relatedPages: ["brand-films", "video-production", "social-media-video", "advertising-managers", "marketing-directors"],
     industries: ["ecommerce", "automotive", "restaurants"],
-    articles: ["how-much-does-video-production-cost", "video-ad-creative-that-converts"],
+    articles: ["commercial-length-15-30-60-seconds", "how-much-does-video-production-cost", "video-ad-creative-that-converts"],
     faqs: [
       {
         q: "What is the difference between a commercial and a brand film?",
@@ -735,7 +735,7 @@ export const SERVICE_PAGES: LandingPage[] = [
     ],
     rateIds: ["testimonial", "interview", "lighting", "audio", "captions", "shortform"],
     relatedWork: ["anthem", "ccwa", "ll-flooring"],
-    relatedPages: ["brand-films", "corporate-video", "video-production", "marketing-directors", "nonprofit-directors"],
+    relatedPages: ["senior-living", "schools-colleges", "brand-films", "corporate-video", "video-production", "marketing-directors", "nonprofit-directors"],
     industries: ["contractors", "medical", "saas"],
     articles: ["why-every-business-needs-a-brand-film", "video-ad-creative-that-converts"],
     faqs: [
@@ -1220,7 +1220,7 @@ export const SERVICE_PAGES: LandingPage[] = [
     ],
     rateIds: ["headshots", "photoedit", "evtheadshots", "lighting"],
     relatedWork: ["anthem", "ccwa"],
-    relatedPages: ["photography", "corporate-video", "recruitment-videos", "hr-recruiting", "richmond-va"],
+    relatedPages: ["law-firms", "photography", "corporate-video", "recruitment-videos", "hr-recruiting", "richmond-va"],
     industries: ["medical", "real-estate", "saas"],
     articles: ["headshot-session-guide", "internal-communications-video-guide"],
     faqs: [

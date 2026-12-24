@@ -118,7 +118,7 @@ export function Nav() {
         <Wordmark />
 
         {/* Desktop navigation */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
+        <nav className="hidden xl:flex items-center gap-8">
           {sale && (
             <Link
               href={`/${SALE_SLUG}`}
@@ -137,7 +137,7 @@ export function Nav() {
                 key={l.href}
                 href={l.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative text-[0.88rem] font-medium tracking-[0.06em] rounded-sm transition-colors ${focusRing} ${
+                className={`relative shrink-0 whitespace-nowrap text-[0.88rem] font-medium tracking-[0.06em] rounded-sm transition-colors ${focusRing} ${
                   active ? "text-ink" : "text-muted hover:text-ink"
                 } after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-accent after:transition-all after:duration-300 ${
                   active ? "after:w-full" : "after:w-0 hover:after:w-full"
@@ -149,7 +149,7 @@ export function Nav() {
           })}
           <Link
             href="/#contact"
-            className={`inline-block rounded-full bg-accent text-bg border border-accent font-semibold uppercase text-[0.8rem] tracking-[0.08em] px-[1.5em] py-[0.62em] transition-all duration-200 hover:bg-transparent hover:text-accent hover:-translate-y-0.5 ${focusRing}`}
+            className={`inline-block shrink-0 whitespace-nowrap rounded-full bg-accent text-bg border border-accent font-semibold uppercase text-[0.8rem] tracking-[0.08em] px-[1.5em] py-[0.62em] transition-all duration-200 hover:bg-transparent hover:text-accent hover:-translate-y-0.5 ${focusRing}`}
           >
             Start a Project
           </Link>
@@ -162,7 +162,7 @@ export function Nav() {
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((o) => !o)}
-          className={`lg:hidden relative -mr-2 grid h-11 w-11 place-items-center rounded-full text-ink ${focusRing}`}
+          className={`xl:hidden relative -mr-2 grid h-11 w-11 place-items-center rounded-full text-ink ${focusRing}`}
         >
           <span className="relative block h-4 w-6" aria-hidden="true">
             <span
@@ -189,7 +189,7 @@ export function Nav() {
           backdrop-filter can't turn the panel's background transparent. */}
       <div
         id="mobile-menu"
-        className={`lg:hidden fixed inset-x-0 top-[76px] bottom-0 z-40 bg-bg transition-[opacity,transform] duration-300 ease-out ${
+        className={`xl:hidden fixed inset-x-0 top-[76px] bottom-0 z-40 bg-bg transition-[opacity,transform] duration-300 ease-out ${
           open ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 -translate-y-2"
         }`}
       >

@@ -28,7 +28,9 @@ const DUPLICATE_HOSTS = [
 
 const nextConfig: NextConfig = {
   // Self-contained server bundle for the Docker image (VPS / Coolify).
-  output: "standalone",
+  // Skipped on Vercel, which still builds a preview for every pull request:
+  // it does its own packaging, and that step failed with this mode on.
+  output: process.env.VERCEL ? undefined : "standalone",
   async redirects() {
     return DUPLICATE_HOSTS.map((host) => ({
       /* Everything except Google's ownership-verification files. Search Console

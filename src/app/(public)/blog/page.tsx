@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 /* Ordered so the index reads as a library rather than a feed. Categories
    not listed here still render, appended under the last group, so a new
    category never disappears from the index. */
-const CATEGORY_ORDER = ["Pricing", "Strategy", "Process", "Social Media"];
+const CATEGORY_ORDER = ["Hiring", "Pricing", "Strategy", "Process", "Events", "Local", "Social Media"];
 
 export default function BlogIndexPage() {
   const posts = [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date));
