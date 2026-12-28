@@ -89,6 +89,10 @@ export default async function AdminOfferPage() {
           {settings.enabled ? "Running" : "Off"}
         </span>
       </div>
+      <p className="rounded-lg border border-accent/40 bg-accent-soft px-5 py-4 mb-5 text-[0.92rem] max-w-[70ch]">
+        The popup has been taken off the site, so nobody sees it whatever is set here. To bring it back,
+        put <code className="text-accent">&lt;OfferPopup /&gt;</code> back in the public layout.
+      </p>
       <p className="text-muted text-[0.9rem] mb-7 max-w-[68ch]">
         Every claim also creates or updates a lead on the{" "}
         <a href="/admin/crm" className="text-accent hover:underline underline-offset-4">

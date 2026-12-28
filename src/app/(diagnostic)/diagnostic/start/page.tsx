@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getConfig } from "@/modules/diagnostic/actions";
 import { STAGES, DEFAULT_BOOKING_URL } from "@/modules/diagnostic/content";
 import { DiagnosticFrame, Wordmark } from "../../DiagnosticFrame";
+import { QUESTIONS } from "@/modules/diagnostic/questions";
 import { DiagnosticFlow } from "./DiagnosticFlow";
 
 export const metadata: Metadata = {
@@ -11,8 +12,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default async function StartPage() {
-  const config = await getConfig();
+export default async function StartPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ business_type?: string | string[] }>;
+}) {
+  const [config, { business_type }] = await Promise.all([getConfig(), searchParams]);
+  // The landing page asks the first question; anything else in the URL is ignored.
+  const first = QUESTIONS[0].options.find((o) => o.id === business_type)?.id;
 
   const ctaByStage = Object.fromEntries(
     STAGES.map((s) => [s.id, config[`cta_stage_${s.id}`] ?? s.cta])
@@ -25,6 +32,7 @@ export default async function StartPage() {
       </header>
       <main>
         <DiagnosticFlow
+          firstAnswer={first}
           ctaByStage={ctaByStage}
           bookingUrl={config.booking_url ?? DEFAULT_BOOKING_URL}
           footerCopy={

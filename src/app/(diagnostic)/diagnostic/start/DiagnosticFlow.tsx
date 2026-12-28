@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { visibleQuestions, plannedTotal } from "@/modules/diagnostic/questions";
+import { QUESTIONS, visibleQuestions, plannedTotal } from "@/modules/diagnostic/questions";
 import { submitDiagnostic, captureLead } from "@/modules/diagnostic/actions";
 import { beacon } from "@/modules/diagnostic/beacon";
 import { ResultReport } from "@/modules/diagnostic/ResultReport";
@@ -23,16 +23,19 @@ const fieldCls =
   "w-full font-body text-base text-ink bg-bg border border-rule rounded px-4 py-3 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/50 transition-colors";
 
 export function DiagnosticFlow({
+  firstAnswer,
   ctaByStage,
   bookingUrl,
   footerCopy,
 }: {
+  /** Question one, when it was already answered on the landing page. */
+  firstAnswer?: string;
   ctaByStage: Record<number, string>;
   bookingUrl: string;
   footerCopy: string;
 }) {
-  const [answers, setAnswers] = useState<Answers>({});
-  const [index, setIndex] = useState(0);
+  const [answers, setAnswers] = useState<Answers>(firstAnswer ? { [QUESTIONS[0].id]: firstAnswer } : {});
+  const [index, setIndex] = useState(firstAnswer ? 1 : 0);
   const [phase, setPhase] = useState<Phase>("quiz");
   const [result, setResult] = useState<Result | null>(null);
   const [publicId, setPublicId] = useState<string>();
@@ -56,7 +59,8 @@ export function DiagnosticFlow({
     if (startedRef.current) return;
     startedRef.current = true;
     beacon("start", { sessionId });
-  }, [sessionId]);
+    if (firstAnswer) beacon("question", { sessionId, step: QUESTIONS[0].id });
+  }, [sessionId, firstAnswer]);
 
   // Move focus to the new question so keyboard and screen-reader users follow
   // the change of screen.
@@ -258,6 +262,7 @@ export function DiagnosticFlow({
         </div>
       </div>
 
+      <div key={question.id} className="question-in">
       <h1
         ref={headingRef}
         tabIndex={-1}
@@ -297,6 +302,7 @@ export function DiagnosticFlow({
             </button>
           );
         })}
+      </div>
       </div>
 
       {error && (

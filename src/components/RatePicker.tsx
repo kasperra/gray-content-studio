@@ -42,7 +42,7 @@ export function RatePicker({ rates }: { rates: Service[] }) {
                       type="checkbox"
                       checked={on}
                       onChange={() => setPicked(on ? picked.filter((id) => id !== r.id) : [...picked, r.id])}
-                      className="accent-accent h-[18px] w-[18px] shrink-0 cursor-pointer"
+                      className="accent-accent scheme-dark h-[18px] w-[18px] shrink-0 cursor-pointer"
                     />
                     <span className="text-[1.02rem] leading-snug">{r.name}</span>
                   </label>
