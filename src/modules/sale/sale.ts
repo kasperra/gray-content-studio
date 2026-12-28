@@ -432,6 +432,21 @@ export function saleState(nowMs: number, s: SaleSettings): SaleState {
   };
 }
 
+/** Written copy made true for the moment it's read.
+ *
+ * Headlines like "50% off today. 1% less tomorrow." are right on day one and
+ * false every day after, so a line naming the starting discount means today's,
+ * and a sentence about tomorrow goes once there is no further drop to promise.
+ * "Up to 50%" stays: that one is about the whole sale. */
+export function saleLine(text: string, state: SaleState, s: SaleSettings): string {
+  const line = text.replace(/(up to\s+)?\b(\d+)%/gi, (all, upTo, n) =>
+    !upTo && Number(n) === s.startPct ? `${state.pct}%` : all
+  );
+  if (state.phase !== "live" || state.nextPct !== null) return line;
+  const kept = line.split(/(?<=[.!?])\s+/).filter((sentence) => !/\btomorrow\b/i.test(sentence));
+  return kept.join(" ") || `${state.pct}% is where it stops.`;
+}
+
 /* ------------------------------------------------------------- the numbers -- */
 
 /** Whole-dollar money, for headline prices. The rate card's own `money()`

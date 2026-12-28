@@ -245,7 +245,7 @@ export function SaleSettingsEditor({ initial }: { initial: SaleSettings }) {
         <Field
           label="Headline"
           wide
-          help="Written copy, not a live figure — if you change the starting discount above, reword this to match. The big number in the hero is always the real one."
+          help="Write it for day one: the starting discount becomes today's figure as the sale runs, and a sentence about tomorrow drops off once the discount stops falling."
         >
           <input value={s.title} onChange={(e) => set("title", e.target.value)} className={inputCls} />
         </Field>
