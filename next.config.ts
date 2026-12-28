@@ -32,7 +32,7 @@ const nextConfig: NextConfig = {
   // it does its own packaging, and that step failed with this mode on.
   output: process.env.VERCEL ? undefined : "standalone",
   async redirects() {
-    return DUPLICATE_HOSTS.map((host) => ({
+    const hosts = DUPLICATE_HOSTS.map((host) => ({
       /* Everything except Google's ownership-verification files. Search Console
          requires a 200 at the exact verification URL and does not follow a
          redirect to another host, so including them would make the duplicate
@@ -43,6 +43,8 @@ const nextConfig: NextConfig = {
       destination: "https://www.graycontentstudio.co/:path",
       permanent: true,
     }));
+    // The trailer maker is retired; links to it may still be out there.
+    return [...hosts, { source: "/premiere", destination: "/", permanent: true }];
   },
 };
 

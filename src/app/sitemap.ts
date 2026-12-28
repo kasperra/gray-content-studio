@@ -27,7 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/event-coverage",
     "/process",
     "/blog",
-    "/premiere",
     "/faq",
   ].map((p) => ({
     url: `${BASE}${p}`,
