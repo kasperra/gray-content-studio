@@ -12,8 +12,10 @@
         export const revalidate = 300;
 
    3. Ship it unpublished (`published: false`) and switch it on from
-      Admin → Campaigns when the offer is live. Copy, price, CTA and the
-      email wording are all editable there afterwards without a deploy.
+      Admin → Campaigns when the offer is live. `promoted: true` puts it on
+      the home page and in the footer; turn that off when the season ends.
+      Copy, price, CTA and the email wording are all editable in Admin →
+      Campaigns afterwards without a deploy.
 
    Nothing else needs touching: the sitemap, the JSON-LD, the inquiry form,
    both emails and the CRM record all read from the campaign object.
@@ -29,6 +31,7 @@ import type { Campaign } from "./campaign";
 const FALL_MINI_SESSIONS: Campaign = {
   slug: "fall-mini-sessions",
   published: true,
+  promoted: false,
   themeId: "fall",
 
   eyebrow: "🍂 Fall Photo Special 📸",

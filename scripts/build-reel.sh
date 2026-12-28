@@ -39,7 +39,7 @@ pre essential-elements 17.8 5.1 & pre ccwa 20.8 3.3 &
 wait
 # Vertical film: top slice only. 1MD: the one run with no stock watermark or title.
 ff -ss 18.5 -t 5 -i $V/michael-blake.mp4 -vf "crop=iw:iw:0:0,scale=480:-2,fps=24" $X -crf 27 $V/preview/michael-blake.mp4 &
-ff -ss 35.62 -t 1.2 -i $V/1md-nutrition.mp4 -vf "crop=iw*0.94:ih*0.66:iw*0.03:0,scale=854:-2:flags=lanczos,setpts=1.8*PTS,fps=24" $X -crf 27 $V/preview/1md-nutrition.mp4 &
+ff -ss 30.05 -t 1.2 -i $V/1md-nutrition.mp4 -vf "crop=iw*0.94:ih*0.66:iw*0.03:0,scale=854:-2:flags=lanczos,setpts=1.8*PTS,fps=24" $X -crf 27 $V/preview/1md-nutrition.mp4 &
 
 # Motion graphics example for the services list: the title run in the Essential film.
 ff -ss 27.05 -t 4.8 -i $V/essential-elements.mp4 -vf "scale=854:-2:flags=lanczos,fps=24" $X -crf 27 $V/preview/motion.mp4 &

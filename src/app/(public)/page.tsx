@@ -216,7 +216,7 @@ export default async function HomePage() {
       </section>
 
       {/* Seasonal campaign — renders nothing when no season is running */}
-      <CampaignPromo campaign={campaigns.find((c) => c.published) ?? null} />
+      <CampaignPromo campaign={campaigns.find((c) => c.published && c.promoted) ?? null} />
 
       {/* Diagnostic — the lead magnet, placed just before pricing so a visitor
           who isn't sure what they need has a route other than bouncing. */}

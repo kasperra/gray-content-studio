@@ -10,8 +10,8 @@ import { CAMPAIGNS } from "@/modules/campaigns/campaigns";
    are fully static, so a database read here would buy nothing and risk making
    them dynamic. The tradeoff: switching a season off in Admin → Campaigns 404s
    the page immediately but leaves this link until the next deploy, so ending a
-   season means setting `published: false` in campaigns.ts too. */
-const campaignLinks = CAMPAIGNS.filter((c) => c.published).map((c) => ({
+   season means setting `promoted: false` in campaigns.ts too. */
+const campaignLinks = CAMPAIGNS.filter((c) => c.published && c.promoted).map((c) => ({
   href: `/${c.slug}`,
   label: c.title,
 }));
