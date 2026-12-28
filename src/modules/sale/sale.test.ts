@@ -23,6 +23,7 @@ import {
   parseSaleSettings,
   pctForDayIndex,
   saleLadder,
+  saleLine,
   saleState,
   serializeSaleSettings,
   totalDays,
@@ -251,6 +252,19 @@ assert.ok(
   assert.equal(values.name, "Jane Smith");
   assert.equal(values.email, "jane@company.com", "stored lowercase so a repeat lock-in is found");
   assert.equal(values.service, "brand-builder");
+}
+
+/* --------------------------------------------------------------- headline -- */
+
+// The headline is an advertised price: it has to be true on the day it's read.
+{
+  const on = (iso: string, text = s.title) => saleLine(text, saleState(noon(iso), s), s);
+  assert.equal(on("2026-12-01"), "50% off today. 1% less tomorrow.");
+  assert.equal(on("2026-12-28"), "23% off today. 1% less tomorrow.");
+  assert.equal(on("2026-12-31"), "20% off today.", "no drop left to promise on the last day");
+  assert.equal(on("2026-12-30", s.closingTitle), s.closingTitle);
+  assert.equal(on("2026-12-31", s.closingTitle), "20% is where it stops.");
+  assert.equal(on("2026-12-28", "Up to 50% off."), "Up to 50% off.", "a claim about the whole sale stands");
 }
 
 console.log("sale.test.ts — all checks passed");

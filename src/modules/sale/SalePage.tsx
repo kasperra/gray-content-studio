@@ -15,6 +15,7 @@ import {
   discounted,
   dollars,
   saleLadder,
+  saleLine,
   saved,
   type SaleSettings,
   type SaleState,
@@ -342,7 +343,7 @@ export function SalePage({
               </p>
 
               <h1 className="font-display font-semibold leading-[1.06] tracking-[-0.02em] text-[clamp(1.7rem,4.6vw,2.8rem)] mt-4">
-                {settings.title}
+                {saleLine(settings.title, state, settings)}
               </h1>
               <p className="text-muted text-[1.02rem] sm:text-[1.08rem] leading-relaxed mt-5 max-w-144">
                 {settings.lede}
@@ -598,7 +599,7 @@ export function SalePage({
         <div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: GROUND }} />
         <Container className="max-w-152 text-center">
           <h2 className="font-display font-semibold leading-[1.06] tracking-[-0.02em] text-[clamp(1.9rem,5vw,3rem)]">
-            {settings.closingTitle}
+            {saleLine(settings.closingTitle, state, settings)}
           </h2>
           <p className="text-muted text-[1.04rem] leading-relaxed mt-5">{settings.closingLede}</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
