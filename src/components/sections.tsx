@@ -28,7 +28,8 @@ export function TrustedBy() {
               aria-hidden={i >= CLIENTS.length}
               width={240}
               height={120}
-              className="h-9 w-auto shrink-0 opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all"
+              /* Flattened to one white: in grey, dark brand colours all but vanish. */
+              className="h-9 w-auto shrink-0 brightness-0 invert opacity-80 hover:opacity-100 transition-opacity"
             />
           ))}
         </div>

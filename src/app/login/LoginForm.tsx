@@ -82,9 +82,8 @@ export function LoginForm() {
 
   if (sent) {
     return (
-      <div className="w-full max-w-100 bg-surface border border-rule rounded-lg p-9 text-center">
-        <p className="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-accent">Check your inbox</p>
-        <h1 className="font-display text-[1.5rem] font-semibold mt-1.5">Reset link sent</h1>
+      <div>
+        <h1 className="font-display text-[2.2rem] font-semibold tracking-[-0.025em]">Check your inbox</h1>
         <p className="text-muted text-[0.92rem] mt-3">
           If an account exists for <span className="text-ink">{email}</span>, a password reset link is on its way.
           The link expires shortly, so use it soon.
@@ -103,14 +102,11 @@ export function LoginForm() {
   const forgot = mode === "forgot";
 
   return (
-    <form onSubmit={forgot ? sendReset : signIn} className="w-full max-w-100 bg-surface border border-rule rounded-lg p-9">
-      <p className="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-accent text-center">
-        {forgot ? "Account Recovery" : "Private"}
-      </p>
-      <h1 className="font-display text-[1.6rem] font-semibold text-center mt-1.5">
-        {forgot ? "Reset your password" : "Client Login"}
+    <form onSubmit={forgot ? sendReset : signIn} >
+      <h1 className="font-display text-[2.2rem] font-semibold tracking-[-0.025em] leading-[1.08]">
+        {forgot ? "Reset your password" : "Client login"}
       </h1>
-      <p className="text-muted text-[0.9rem] text-center mt-2 mb-7">
+      <p className="text-muted text-[1rem] mt-3 mb-8">
         {forgot
           ? "Enter your email and we'll send you a link to set a new password."
           : "Access your projects, deliverables, and proposals."}
@@ -148,7 +144,7 @@ export function LoginForm() {
           {pending ? (forgot ? "Sending…" : "Signing in…") : forgot ? "Send Reset Link" : "Sign In"}
         </button>
       </div>
-      <div className="text-center mt-6">
+      <div className="mt-6">
         <button
           type="button"
           onClick={() => { setMode(forgot ? "signin" : "forgot"); setError(""); setNotice(""); }}
@@ -158,7 +154,7 @@ export function LoginForm() {
         </button>
       </div>
       {!forgot && (
-        <p className="text-muted text-[0.8rem] text-center mt-4">
+        <p className="text-muted text-[0.92rem] mt-4">
           Need access? Contact your producer at Gray Content Studio.
         </p>
       )}
