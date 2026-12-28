@@ -8,8 +8,9 @@ import {
 } from "@/content/landing";
 import { SITE_URL as SITE } from "@/lib/site";
 import { Container } from "@/components/sections";
-import { Eyebrow, ButtonGold } from "@/components/Buttons";
-import { Reveal } from "@/components/Reveal";
+import { ButtonGold } from "@/components/Buttons";
+import { IndexScreen } from "@/components/IndexScreen";
+import { pageMedia } from "@/content/page-media";
 
 /* The hub each landing family needs.
 
@@ -23,7 +24,6 @@ import { Reveal } from "@/components/Reveal";
 
 export function LandingHub({
   kind,
-  eyebrow,
   h1,
   lede,
   question,
@@ -32,7 +32,6 @@ export function LandingHub({
   groups,
 }: {
   kind: LandingKind;
-  eyebrow: string;
   h1: string;
   lede: string;
   question: string;
@@ -96,10 +95,9 @@ export function LandingHub({
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="pt-48 pb-12">
+      <section className="pt-40 pb-12">
         <Container>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="font-display font-semibold leading-[1.08] tracking-[-0.015em] text-[clamp(2.5rem,6.5vw,5rem)] mt-4 max-w-[17ch]">
+          <h1 className="font-display font-semibold leading-[1.02] tracking-[-0.03em] text-[clamp(2.5rem,6.5vw,5rem)] max-w-[17ch]">
             {h1}
           </h1>
           <p className="text-muted text-[1.06rem] max-w-136 mt-6 leading-relaxed">{lede}</p>
@@ -108,52 +106,32 @@ export function LandingHub({
 
       <section className="pb-16">
         <Container>
-          <div className="rounded-lg border border-accent/35 bg-accent-soft p-7 sm:p-9 max-w-[75ch]">
+          <div className="grid lg:grid-cols-[1fr_1.6fr] gap-x-14 gap-y-4 rounded-lg border border-accent/35 bg-accent-soft p-7 sm:p-10">
             <h2 className="landing-question font-display text-[clamp(1.2rem,2.3vw,1.6rem)] font-semibold leading-snug">
               {question}
             </h2>
-            <p className="landing-answer text-ink/90 text-[1.03rem] mt-4 leading-relaxed">{answer}</p>
+            <p className="landing-answer text-ink/90 text-[1.03rem] leading-relaxed">{answer}</p>
           </div>
         </Container>
       </section>
 
-      {grouped.map((group, gi) => (
-        <section key={group.title || gi} className="py-16 border-t border-rule">
-          <Container>
-            {group.title && (
-              <Reveal className="mb-9">
-                <h2 className="font-display text-[clamp(1.5rem,3vw,2.1rem)] font-semibold">
-                  {group.title}
-                </h2>
-                <p className="text-muted text-[0.98rem] max-w-136 mt-3 leading-relaxed">
-                  {group.note}
-                </p>
-              </Reveal>
-            )}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {group.items.map((p, i) => (
-                <Reveal key={p.slug} delay={(i % 3) * 0.07}>
-                  <Link
-                    href={landingHref(p)}
-                    className="group flex h-full flex-col rounded-lg border border-rule bg-surface p-7 transition-colors hover:border-accent/50"
-                  >
-                    <h3 className="font-display text-[1.18rem] font-semibold leading-snug transition-colors group-hover:text-accent">
-                      {p.title}
-                    </h3>
-                    {p.priceFrom && (
-                      <p className="font-display text-accent text-[1.05rem] mt-2">{p.priceFrom}</p>
-                    )}
-                    <p className="text-muted text-[0.9rem] mt-3.5 leading-relaxed grow">{p.lede}</p>
-                    <span className="text-accent text-[0.84rem] font-semibold mt-6 pt-5 border-t border-rule">
-                      Read the detail →
-                    </span>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-          </Container>
-        </section>
-      ))}
+      <section className="py-20 border-t border-rule">
+        <Container>
+          <IndexScreen
+            groups={grouped.map((g) => ({
+              title: g.title,
+              note: g.note,
+              items: g.items.map((p) => ({
+                href: landingHref(p),
+                title: p.title,
+                text: p.lede,
+                aside: p.priceFrom,
+                media: pageMedia(p.slug, p.relatedWork),
+              })),
+            }))}
+          />
+        </Container>
+      </section>
 
       <section className="text-center py-24 border-t border-rule bg-[radial-gradient(60%_80%_at_50%_100%,var(--color-accent-soft),transparent_60%)]">
         <Container>

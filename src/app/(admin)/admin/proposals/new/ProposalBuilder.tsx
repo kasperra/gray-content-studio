@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, useTransition } from "react";
+import { useMemo, useState, useSyncExternalStore, useTransition } from "react";
 import {
   EstimateBuilder,
   emptyBuilderState,
@@ -8,12 +8,14 @@ import {
 } from "@/modules/pricing/EstimateBuilder";
 import type { RushId } from "@/modules/pricing/data";
 import { computeEstimate } from "@/modules/pricing/compute";
+import { findService } from "@/modules/pricing/data";
+import { proposalOverrides, quotedRates } from "@/modules/pricing/rates";
 import { BUNDLES, getBundle, type Bundle } from "@/modules/pricing/bundles";
 import { saveProposal, type ProposalDetails } from "@/modules/proposals/actions";
 
 export type LoadedProposal = ProposalDetails & {
   id: string;
-  items: { id: string; qty: number }[];
+  items: { id: string; qty: number; price?: number }[];
   rushId: string;
   travelMiles: number;
   discountType: string;
@@ -139,7 +141,9 @@ export function ProposalBuilder({
     return emptyBuilderState();
   });
 
-  const overrides = useSyncExternalStore(subscribeToOverrides, getOverrides, getServerOverrides);
+  const browserRates = useSyncExternalStore(subscribeToOverrides, getOverrides, getServerOverrides);
+  const [quoted, setQuoted] = useState(() => quotedRates(loaded?.items ?? []));
+  const overrides = useMemo(() => proposalOverrides(browserRates, quoted), [browserRates, quoted]);
 
   const [savedId, setSavedId] = useState<string | undefined>(loaded?.id);
   const [publicId, setPublicId] = useState<string | undefined>();
@@ -147,7 +151,12 @@ export function ProposalBuilder({
   const [pending, startTransition] = useTransition();
 
   const onPriceOverride = (serviceId: string, price: number | null) => {
-    const next = { ...overrides };
+    const list = findService(serviceId)?.price;
+    const rate = price ?? list;
+    // Tabbing through a rate without changing it isn't an edit.
+    if (rate === (overrides[serviceId] ?? list)) return;
+    if (serviceId in quoted && rate != null) setQuoted({ ...quoted, [serviceId]: rate });
+    const next = { ...browserRates };
     if (price == null) delete next[serviceId];
     else next[serviceId] = price;
     writeOverrides(next);
@@ -275,7 +284,12 @@ export function ProposalBuilder({
         priceOverrides={overrides}
         onPriceOverride={onPriceOverride}
         sidebar={() => (
-          <div className="mt-6 grid gap-3">
+          <div className="grid gap-3">
+            {message && (
+              <p className={`text-[0.85rem] text-center ${message.ok ? "text-[#8ec98e]" : "text-[#d98a7a]"}`} role="status">
+                {message.text}
+              </p>
+            )}
             <button
               onClick={save}
               disabled={pending}
@@ -284,12 +298,12 @@ export function ProposalBuilder({
               {pending ? "Saving…" : savedId ? "Update Proposal" : "Save Proposal"}
             </button>
             {publicId && (
-              <>
+              <div className="grid grid-cols-2 gap-3">
                 <button
                   onClick={copyLink}
                   className="rounded-full border border-rule text-ink font-semibold uppercase text-[0.82rem] tracking-[0.08em] px-4 py-3 hover:border-accent hover:text-accent transition-colors cursor-pointer"
                 >
-                  Copy Client Link
+                  Copy Link
                 </button>
                 <a
                   href={`/p/${publicId}`}
@@ -297,14 +311,9 @@ export function ProposalBuilder({
                   rel="noopener"
                   className="text-center rounded-full border border-rule text-ink font-semibold uppercase text-[0.82rem] tracking-[0.08em] px-4 py-3 hover:border-accent hover:text-accent transition-colors"
                 >
-                  Preview Proposal
+                  Preview
                 </a>
-              </>
-            )}
-            {message && (
-              <p className={`text-[0.85rem] text-center ${message.ok ? "text-[#8ec98e]" : "text-[#d98a7a]"}`} role="status">
-                {message.text}
-              </p>
+              </div>
             )}
           </div>
         )}

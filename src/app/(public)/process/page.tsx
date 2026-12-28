@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { PROCESS_STEPS } from "@/content/site";
 import { Container } from "@/components/sections";
 import { Eyebrow, ButtonGold } from "@/components/Buttons";
-import { Reveal } from "@/components/Reveal";
+import { OneShot } from "@/components/OneShot";
 import { ServiceIndex } from "@/components/ServiceIndex";
 
 export const metadata: Metadata = {
@@ -14,32 +13,22 @@ export const metadata: Metadata = {
 export default function ProcessPage() {
   return (
     <>
-      <section className="pt-48 pb-16">
+      <section className="pt-36 pb-14">
         <Container>
           <Eyebrow>How We Work</Eyebrow>
           <h1 className="font-display font-semibold leading-[1.08] tracking-[-0.015em] text-[clamp(2.6rem,7vw,5.5rem)] mt-4 max-w-[14ch]">
             From first call to final frame
           </h1>
           <p className="text-muted text-[1.06rem] max-w-136 mt-5">
-            Seven steps, no surprises. You&apos;ll know where your project stands at every moment —
+            Seven steps, no surprises, shown here on one real shot. You&apos;ll know where your project stands at every moment —
             because clarity is part of the product.
           </p>
         </Container>
       </section>
 
       <section className="pb-24">
-        <Container className="max-w-176">
-          <ol className="relative border-l border-rule ml-3 space-y-12">
-            {PROCESS_STEPS.map((step, i) => (
-              <Reveal key={step.title} as="li" className="relative pl-10">
-                <span className="absolute -left-[13px] top-1 w-6 h-6 rounded-full bg-surface border border-accent flex items-center justify-center text-[0.65rem] font-semibold text-accent">
-                  {i + 1}
-                </span>
-                <h2 className="font-display text-[1.5rem] font-semibold">{step.title}</h2>
-                <p className="text-muted mt-2 leading-relaxed">{step.text}</p>
-              </Reveal>
-            ))}
-          </ol>
+        <Container>
+          <OneShot />
         </Container>
       </section>
 

@@ -65,7 +65,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${hanken.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} ${hanken.variable}`}>
       <body>{children}</body>
     </html>
   );

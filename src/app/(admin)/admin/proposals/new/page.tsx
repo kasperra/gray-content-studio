@@ -59,7 +59,7 @@ export default async function NewProposalPage({
         title: data.title ?? "",
         notes: data.notes ?? "",
         validUntil: data.valid_until ?? "",
-        items: (data.items as { id: string; qty: number }[]) ?? [],
+        items: (data.items as LoadedProposal["items"]) ?? [],
         rushId: data.rush_id,
         travelMiles: Number(data.travel_miles),
         discountType: data.discount_type,

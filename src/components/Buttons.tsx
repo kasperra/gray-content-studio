@@ -50,11 +50,40 @@ export function Eyebrow({ children, className = "" }: { children: React.ReactNod
 }
 
 export function SectionTitle({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  // Two text-[…] classes on one element resolve by stylesheet order, not by
+  // which came last, so the default size steps aside when a caller sets one.
+  const size = className.includes("text-[") ? "" : "text-[clamp(2.1rem,4.8vw,3.7rem)]";
   return (
     <h2
-      className={`font-display font-semibold leading-[1.08] tracking-[-0.015em] text-[clamp(2rem,4.5vw,3.4rem)] mt-2 ${className}`}
+      className={`font-display font-semibold leading-[1.04] tracking-[-0.025em] text-balance mt-2 ${size} ${className}`}
     >
       {children}
     </h2>
+  );
+}
+
+/** A quiet onward link, for the end of a section. */
+export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="group inline-flex items-center gap-2 text-accent text-[0.98rem] font-semibold rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-bg"
+    >
+      <span className="underline decoration-accent/35 underline-offset-[5px] transition-colors group-hover:decoration-accent">
+        {children}
+      </span>
+      <svg
+        viewBox="0 0 16 10"
+        width="16"
+        height="10"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        aria-hidden="true"
+        className="transition-transform duration-300 group-hover:translate-x-1"
+      >
+        <path d="M0 5h14M10.5 1 14.5 5l-4 4" />
+      </svg>
+    </Link>
   );
 }

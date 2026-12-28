@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CASE_STUDIES, getCaseStudy } from "@/content/case-studies";
+import { CASE_STUDIES, getCaseStudy, type CaseStudy } from "@/content/case-studies";
+import { FILMS, VERTICAL_FILMS } from "@/content/reel";
+import { CaseFilm } from "@/components/CaseFilm";
 import { Container, WorkCard } from "@/components/sections";
 import { Eyebrow, ButtonGold } from "@/components/Buttons";
 import { Reveal } from "@/components/Reveal";
@@ -54,18 +57,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   const related = relatedCaseStudies(cs.slug);
 
-  // Portfolio reels live at /video/<slug>.mp4 for the clients that have one.
-  const VIDEO_SLUGS = new Set([
-    "essential-elements",
-    "hair-la-vie",
-    "gigantic",
-    "1md-nutrition",
-    "ll-flooring",
-    "ccwa",
-    "michael-blake",
-    "dominion-energy",
-  ]);
-  const videoSrc = VIDEO_SLUGS.has(cs.slug) ? `/video/${cs.slug}.mp4` : null;
+  const videoSrc = FILMS.has(cs.slug) ? `/video/${cs.slug}.mp4` : null;
 
   /* The service pages behind this work. A dead slug resolves to undefined
      and is filtered out rather than throwing, so content/landing.test.ts
@@ -87,40 +79,62 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="relative pt-44 pb-20 overflow-hidden">
-        {cs.image && (
-          <>
-            <div className="absolute inset-0 -z-20">
-              <Image src={cs.image} alt="" fill priority sizes="100vw" className="object-cover" />
+      {/* A project with a finished film opens on the film. The rest open on
+          their still. Either way the frame clicked in the grid lands here. */}
+      {videoSrc ? (
+        <section className="pt-32 pb-20 overflow-clip">
+          <Container
+            className={
+              VERTICAL_FILMS.has(cs.slug) ? "grid lg:grid-cols-[1.4fr_1fr] gap-x-14 gap-y-10 items-center" : "grid gap-10"
+            }
+          >
+            <div>
+              <CaseHeading cs={cs} />
             </div>
-            <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(11,11,12,0.78),rgba(11,11,12,0.6)_50%,var(--color-bg)_100%)]" />
-          </>
-        )}
-        <Container>
-          <Eyebrow>
-            {cs.categoryLabel} · {cs.year}
-          </Eyebrow>
-          <h1 className="font-display font-semibold leading-[1.08] tracking-[-0.015em] text-[clamp(2.4rem,6vw,4.5rem)] mt-4 max-w-[18ch]">
-            {cs.title}
-          </h1>
-          <p className="font-display text-accent text-[1.3rem] mt-4">{cs.client}</p>
-        </Container>
-      </section>
+            <div>
+              <ViewTransition name={`film-${cs.slug}`} share="film" default="none">
+                <CaseFilm
+                  src={videoSrc}
+                  poster={cs.image}
+                  title={`${cs.client}: ${cs.title}`}
+                  vertical={VERTICAL_FILMS.has(cs.slug)}
+                />
+              </ViewTransition>
+            </div>
+          </Container>
+        </section>
+      ) : (
+        <section className="relative isolate flex min-h-[92svh] items-end pt-44 pb-16 mb-16 overflow-hidden">
+          {cs.image && (
+            <>
+              <ViewTransition name={`film-${cs.slug}`} share="film" default="none">
+                <div className="absolute inset-0 -z-20">
+                  <Image src={cs.image} alt="" fill priority sizes="100vw" className="object-cover object-[50%_15%]" />
+                </div>
+              </ViewTransition>
+              <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(11,11,12,0.55),rgba(11,11,12,0.25)_35%,rgba(11,11,12,0.86)_78%,var(--color-bg)_100%)]" />
+            </>
+          )}
+          <Container>
+            <CaseHeading cs={cs} />
+          </Container>
+        </section>
+      )}
 
       <section className="pb-24">
         <Container className="grid lg:grid-cols-[1.4fr_1fr] gap-14">
           <div className="space-y-12">
             <Reveal>
-              <h2 className="font-display text-[1.6rem] font-semibold text-accent">The Challenge</h2>
+              <h2 className="font-display text-[1.6rem] font-semibold">The Challenge</h2>
               <p className="text-ink/85 mt-3 leading-relaxed">{cs.challenge}</p>
             </Reveal>
             <Reveal>
-              <h2 className="font-display text-[1.6rem] font-semibold text-accent">The Solution</h2>
+              <h2 className="font-display text-[1.6rem] font-semibold">The Solution</h2>
               <p className="text-ink/85 mt-3 leading-relaxed">{cs.solution}</p>
             </Reveal>
             {cs.gallery.length > 0 && (
               <Reveal>
-                <h2 className="font-display text-[1.6rem] font-semibold text-accent">Gallery</h2>
+                <h2 className="font-display text-[1.6rem] font-semibold">Gallery</h2>
                 <div className="grid sm:grid-cols-2 gap-4 mt-4">
                   {cs.gallery.map((src) => (
                     <div key={src} className="relative aspect-video rounded-md overflow-hidden">
@@ -128,20 +142,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     </div>
                   ))}
                 </div>
-              </Reveal>
-            )}
-            {videoSrc && (
-              <Reveal>
-                <h2 className="font-display text-[1.6rem] font-semibold text-accent">Watch the Work</h2>
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster={cs.image}
-                  className="w-full mt-4 rounded-md border border-rule bg-black aspect-video"
-                >
-                  <source src={videoSrc} type="video/mp4" />
-                </video>
               </Reveal>
             )}
           </div>
@@ -230,5 +230,21 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </Container>
       </section>
     </article>
+  );
+}
+
+function CaseHeading({ cs }: { cs: CaseStudy }) {
+  return (
+    <>
+      <h1 className="font-display font-semibold leading-[1.02] tracking-[-0.03em] text-[clamp(2.4rem,6vw,4.8rem)] max-w-[18ch]">
+        {cs.title}
+      </h1>
+      <p className="text-[1.1rem] mt-5">
+        <span className="font-semibold text-accent">{cs.client}</span>
+        <span className="text-ink/75 ml-4">
+          {cs.categoryLabel}, {cs.year}
+        </span>
+      </p>
+    </>
   );
 }

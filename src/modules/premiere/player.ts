@@ -31,7 +31,13 @@ export class Player {
   private disposed = false;
   private painted = 0;
 
-  constructor(private canvas: HTMLCanvasElement, film: Film, private events: Events) {
+  constructor(
+    private canvas: HTMLCanvasElement,
+    film: Film,
+    private events: Events,
+    /** Off where the mood can't be changed, so only one score is rendered. */
+    private everyMood = true
+  ) {
     this.film = film;
     this.renderer = new Renderer(() => {
       if (this.disposed) return;
@@ -48,7 +54,7 @@ export class Player {
       Play should mean play. The current mood goes first, then the rest one at a
       time. A failure here is dropped; pressing Play retries and reports it. */
   private async prepare() {
-    for (const id of [this.film.mood, ...MOODS.map((m) => m.id)]) {
+    for (const id of [this.film.mood, ...(this.everyMood ? MOODS.map((m) => m.id) : [])]) {
       if (this.disposed) return;
       await this.score(id).catch(() => {});
     }

@@ -9,11 +9,14 @@ import {
 import { findLandingPage } from "@/content/pages";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { BLOG_POSTS, getIndustry } from "@/content/site";
-import { findService, money } from "@/modules/pricing/data";
+import { findService } from "@/modules/pricing/data";
 import { LEGAL } from "@/content/legal";
 import { SITE_URL as SITE } from "@/lib/site";
 import { Container, WorkCard } from "@/components/sections";
-import { Eyebrow, ButtonGold, SectionTitle } from "@/components/Buttons";
+import { ButtonGold, SectionTitle, TextLink } from "@/components/Buttons";
+import { PageHero } from "@/components/PageHero";
+import { RatePicker } from "@/components/RatePicker";
+import { pageMedia } from "@/content/page-media";
 import { Reveal } from "@/components/Reveal";
 
 /* ============================================================
@@ -207,53 +210,38 @@ export function LandingPageView({ page }: { page: LandingPageData }) {
       />
 
       {/* ---- Hero ---- */}
-      <section className="pt-48 pb-14">
-        <Container>
-          {/* Breadcrumb eyebrow. Service pages set eyebrow to "Services",
-              which is also the hub label, so the second half is dropped
-              rather than rendering "Services · Services". */}
-          <Eyebrow>
-            <Link href={hub} className="hover:text-ink transition-colors">
-              {hubLabel}
-            </Link>
-            {page.eyebrow !== hubLabel && <> · {page.eyebrow}</>}
-          </Eyebrow>
-          <h1 className="font-display font-semibold leading-[1.08] tracking-[-0.015em] text-[clamp(2.3rem,6vw,4.6rem)] mt-4 max-w-[18ch]">
-            {page.h1}
-          </h1>
-          <p className="text-muted text-[1.06rem] max-w-136 mt-6 leading-relaxed">{page.lede}</p>
-          <div className="flex flex-wrap items-center gap-6 mt-9">
-            <ButtonGold href="/#contact">{page.ctaLabel ?? "Get a Quote"}</ButtonGold>
-            {page.priceFrom && (
-              <span className="font-display text-accent text-[1.35rem]">{page.priceFrom}</span>
-            )}
-            <Link
-              href="/pricing"
-              className="text-muted text-[0.9rem] hover:text-ink transition-colors"
-            >
-              or build your own estimate →
-            </Link>
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        crumb={{ href: hub, label: hubLabel }}
+        here={page.eyebrow === hubLabel ? undefined : page.eyebrow}
+        title={page.h1}
+        lede={page.lede}
+        media={pageMedia(page.slug, page.relatedWork)}
+      >
+        <ButtonGold href="/#contact">{page.ctaLabel ?? "Get a Quote"}</ButtonGold>
+        {page.priceFrom && <span className="font-display text-accent text-[1.35rem]">{page.priceFrom}</span>}
+        <Link
+          href={rates.length > 0 ? "#rates" : "/pricing"}
+          className="text-muted text-[0.95rem] hover:text-ink transition-colors"
+        >
+          or price it yourself
+        </Link>
+      </PageHero>
 
       {/* ---- The answer block. First thing after the hero, on purpose. ---- */}
       <section className="pb-16">
         <Container>
-          <div className="rounded-lg border border-accent/35 bg-accent-soft p-7 sm:p-9 max-w-[75ch]">
-            <h2 className="landing-question font-display text-[clamp(1.25rem,2.4vw,1.7rem)] font-semibold leading-snug">
-              {page.question}
-            </h2>
-            <p className="landing-answer text-ink/90 text-[1.04rem] mt-4 leading-relaxed">
-              {page.answer}
-            </p>
-            <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-4 mt-8 pt-7 border-t border-accent/25">
+          <div className="grid lg:grid-cols-[1.35fr_1fr] gap-x-16 gap-y-9 rounded-lg border border-accent/35 bg-accent-soft p-7 sm:p-10">
+            <div>
+              <h2 className="landing-question font-display text-[clamp(1.4rem,2.6vw,2rem)] font-semibold leading-[1.15] tracking-[-0.015em]">
+                {page.question}
+              </h2>
+              <p className="landing-answer text-ink/90 text-[1.06rem] mt-5 leading-relaxed">{page.answer}</p>
+            </div>
+            <dl className="self-center divide-y divide-accent/25">
               {page.facts.map((f) => (
-                <div key={f.label}>
-                  <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-accent">
-                    {f.label}
-                  </dt>
-                  <dd className="text-ink/85 text-[0.95rem] mt-1.5 leading-snug">{f.value}</dd>
+                <div key={f.label} className="grid sm:grid-cols-[9.5rem_1fr] gap-x-5 gap-y-1 py-3.5">
+                  <dt className="text-accent text-[0.95rem] font-semibold">{f.label}</dt>
+                  <dd className="text-ink/90 text-[0.97rem] leading-snug">{f.value}</dd>
                 </div>
               ))}
             </dl>
@@ -264,23 +252,27 @@ export function LandingPageView({ page }: { page: LandingPageData }) {
       {/* ---- Depth ---- */}
       <section className="py-18 border-t border-rule">
         <Container>
-          <div className="grid gap-14 max-w-[80ch]">
-            {page.sections.map((s, i) => (
-              <Reveal key={s.heading} delay={(i % 3) * 0.06}>
-                <h2 className="font-display text-[clamp(1.4rem,2.8vw,1.95rem)] font-semibold leading-snug">
+          <div className="divide-y divide-rule">
+            {page.sections.map((s) => (
+              <Reveal
+                key={s.heading}
+                className="grid lg:grid-cols-[1fr_1.35fr] gap-x-16 gap-y-4 py-12 first:pt-0 last:pb-0"
+              >
+                <h2 className="font-display text-[clamp(1.5rem,2.7vw,2.1rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-balance">
                   {s.heading}
                 </h2>
-                <p className="text-ink/85 text-[1.02rem] mt-4 leading-[1.75]">{s.body}</p>
-                {s.bullets && (
-                  <ul className="mt-5 space-y-2.5">
-                    {s.bullets.map((b) => (
-                      <li key={b} className="flex gap-3 text-[0.97rem] text-muted leading-relaxed">
-                        <span className="text-accent shrink-0">—</span>
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <div>
+                  <p className="text-ink/85 text-[1.05rem] leading-[1.75]">{s.body}</p>
+                  {s.bullets && (
+                    <ul className="mt-5 space-y-2.5 list-disc pl-5 marker:text-accent">
+                      {s.bullets.map((b) => (
+                        <li key={b} className="pl-1 text-[1rem] text-muted leading-relaxed">
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </Reveal>
             ))}
           </div>
@@ -291,8 +283,7 @@ export function LandingPageView({ page }: { page: LandingPageData }) {
       <section className="py-20 border-t border-rule">
         <Container>
           <Reveal className="mb-10">
-            <Eyebrow>What you get</Eyebrow>
-            <SectionTitle className="text-[clamp(1.6rem,3.5vw,2.4rem)]">
+            <SectionTitle className="text-[clamp(1.8rem,3.6vw,2.7rem)]">
               The deliverables
             </SectionTitle>
           </Reveal>
@@ -309,55 +300,12 @@ export function LandingPageView({ page }: { page: LandingPageData }) {
 
       {/* ---- Real prices, read from the rate card ---- */}
       {rates.length > 0 && (
-        <section className="py-20 border-t border-rule">
+        <section id="rates" className="py-20 border-t border-rule scroll-mt-16">
           <Container>
-            <Reveal className="mb-8">
-              <Eyebrow>From the rate card</Eyebrow>
-              <SectionTitle className="text-[clamp(1.6rem,3.5vw,2.4rem)]">
-                What the line items cost
-              </SectionTitle>
+            <Reveal className="mb-9">
+              <SectionTitle className="text-[clamp(1.8rem,3.6vw,2.7rem)]">What the line items cost</SectionTitle>
             </Reveal>
-            <table className="w-full max-w-4xl text-left border-collapse">
-              <caption className="sr-only">
-                Published rates for the services most often used on this kind of project
-              </caption>
-              <thead>
-                <tr className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-accent">
-                  <th scope="col" className="py-3 border-b border-rule">
-                    Service
-                  </th>
-                  <th scope="col" className="py-3 border-b border-rule">
-                    Unit
-                  </th>
-                  <th scope="col" className="py-3 border-b border-rule text-right">
-                    Rate
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {rates.map((r) => (
-                  <tr key={r.id}>
-                    <td className="py-3.5 border-b border-rule text-ink/85 text-[0.95rem]">
-                      {r.name}
-                    </td>
-                    <td className="py-3.5 border-b border-rule text-muted text-[0.9rem]">
-                      {r.unit}
-                    </td>
-                    <td className="py-3.5 border-b border-rule text-muted text-[0.9rem] text-right whitespace-nowrap">
-                      {money(r.price)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="text-muted text-[0.85rem] mt-6 max-w-[70ch]">
-              Starting rates from the published rate card. Final quotes vary with scope, crew,
-              location, deliverables, turnaround, and travel. The{" "}
-              <Link href="/pricing" className="text-accent hover:underline underline-offset-4">
-                pricing calculator
-              </Link>{" "}
-              uses these exact numbers.
-            </p>
+            <RatePicker rates={rates} />
           </Container>
         </section>
       )}
@@ -367,8 +315,7 @@ export function LandingPageView({ page }: { page: LandingPageData }) {
         <section className="py-20 border-t border-rule">
           <Container>
             <Reveal className="mb-10">
-              <Eyebrow>How it works</Eyebrow>
-              <SectionTitle className="text-[clamp(1.6rem,3.5vw,2.4rem)]">
+              <SectionTitle className="text-[clamp(1.8rem,3.6vw,2.7rem)]">
                 Start to delivery
               </SectionTitle>
             </Reveal>
@@ -398,8 +345,7 @@ export function LandingPageView({ page }: { page: LandingPageData }) {
         <section className="py-20 border-t border-rule">
           <Container>
             <Reveal className="mb-8">
-              <Eyebrow>Related work</Eyebrow>
-              <SectionTitle className="text-[clamp(1.6rem,3.5vw,2.4rem)]">
+              <SectionTitle className="text-[clamp(1.8rem,3.6vw,2.7rem)]">
                 We have shot this before
               </SectionTitle>
             </Reveal>
@@ -414,31 +360,19 @@ export function LandingPageView({ page }: { page: LandingPageData }) {
 
       {/* ---- FAQs ---- */}
       <section className="py-20 border-t border-rule">
-        <Container>
-          <Reveal className="mb-10">
-            <Eyebrow>Questions</Eyebrow>
-            <SectionTitle className="text-[clamp(1.6rem,3.5vw,2.4rem)]">
-              Asked and answered
-            </SectionTitle>
-          </Reveal>
-          <div className="grid gap-9 max-w-[75ch]">
-            {page.faqs.map((f, i) => (
-              <Reveal key={f.q} delay={(i % 3) * 0.06}>
-                <h3 className="font-display text-[1.12rem] font-semibold leading-snug">{f.q}</h3>
-                <p className="text-muted text-[0.97rem] mt-2.5 leading-[1.75]">{f.a}</p>
+        <Container className="grid lg:grid-cols-[1fr_1.35fr] gap-x-16 gap-y-10 items-start">
+          <div className="lg:sticky lg:top-28">
+            <SectionTitle className="text-[clamp(1.8rem,3.6vw,2.7rem)] mb-6">Asked and answered</SectionTitle>
+            <TextLink href="/faq">All questions</TextLink>
+          </div>
+          <div className="divide-y divide-rule border-y border-rule">
+            {page.faqs.map((f) => (
+              <Reveal key={f.q} className="py-7">
+                <h3 className="font-display text-[1.2rem] font-semibold leading-snug">{f.q}</h3>
+                <p className="text-muted text-[1rem] mt-2.5 leading-[1.7]">{f.a}</p>
               </Reveal>
             ))}
           </div>
-          <Reveal>
-            <p className="mt-10">
-              <Link
-                href="/faq"
-                className="text-accent text-[0.9rem] font-semibold hover:underline underline-offset-4"
-              >
-                More answers, upfront →
-              </Link>
-            </p>
-          </Reveal>
         </Container>
       </section>
 
@@ -451,7 +385,7 @@ export function LandingPageView({ page }: { page: LandingPageData }) {
             <div className="grid lg:grid-cols-3 gap-12">
               {related.length > 0 && (
                 <div>
-                  <Eyebrow>Keep exploring</Eyebrow>
+                  <h2 className="font-display text-[1.25rem] font-semibold">Keep exploring</h2>
                   <ul className="mt-5 space-y-3">
                     {related.map((p) => (
                       <li key={p.slug}>
@@ -475,7 +409,7 @@ export function LandingPageView({ page }: { page: LandingPageData }) {
               )}
               {industries.length > 0 && (
                 <div>
-                  <Eyebrow>By industry</Eyebrow>
+                  <h2 className="font-display text-[1.25rem] font-semibold">By industry</h2>
                   <ul className="mt-5 space-y-3">
                     {industries.map((ind) => (
                       <li key={ind.slug}>
@@ -500,7 +434,7 @@ export function LandingPageView({ page }: { page: LandingPageData }) {
               )}
               {articles.length > 0 && (
                 <div>
-                  <Eyebrow>Read next</Eyebrow>
+                  <h2 className="font-display text-[1.25rem] font-semibold">Read next</h2>
                   <ul className="mt-5 space-y-3">
                     {articles.map((a) => (
                       <li key={a.slug}>
