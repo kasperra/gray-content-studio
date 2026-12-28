@@ -4,8 +4,10 @@ import Link from "next/link";
 import { INDUSTRIES, getIndustry } from "@/content/site";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { Container, WorkCard } from "@/components/sections";
-import { Eyebrow, ButtonGold, SectionTitle } from "@/components/Buttons";
+import { ButtonGold, SectionTitle } from "@/components/Buttons";
 import { Reveal } from "@/components/Reveal";
+import { PageHero } from "@/components/PageHero";
+import { INDUSTRY_WORK, pageMedia } from "@/content/page-media";
 
 export function generateStaticParams() {
   return INDUSTRIES.map((i) => ({ slug: i.slug }));
@@ -24,71 +26,44 @@ export async function generateMetadata({
   };
 }
 
-/* Map industries to loosely-related portfolio categories for the proof section */
-const RELATED: Record<string, string[]> = {
-  contractors: ["ll-flooring", "dominion-energy"],
-  restaurants: ["visit-tappahannock", "essential-elements"],
-  medical: ["anthem", "1md-nutrition"],
-  "real-estate": ["ll-flooring", "visit-tappahannock"],
-  automotive: ["exxonmobil", "ll-flooring"],
-  gyms: ["essential-elements", "1md-nutrition"],
-  saas: ["gigantic", "vpap"],
-  ecommerce: ["1md-nutrition", "hair-la-vie"],
-};
-
 export default async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
   const ind = getIndustry((await params).slug);
   if (!ind) notFound();
 
-  const related = (RELATED[ind.slug] ?? [])
+  const related = (INDUSTRY_WORK[ind.slug] ?? [])
     .map((slug) => CASE_STUDIES.find((c) => c.slug === slug))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
   return (
     <>
-      <section className="pt-48 pb-16">
-        <Container>
-          <Eyebrow>
-            <Link href="/industries" className="hover:text-ink transition-colors">
-              Industries
-            </Link>{" "}
-            · {ind.name}
-          </Eyebrow>
-          <h1 className="font-display font-semibold leading-[1.08] tracking-[-0.015em] text-[clamp(2.4rem,6.5vw,5rem)] mt-4 max-w-[16ch]">
-            {ind.headline}
-          </h1>
-        </Container>
-      </section>
-
-      <section className="pb-20">
-        <Container className="grid md:grid-cols-2 gap-12">
-          <Reveal>
-            <h2 className="font-display text-[1.5rem] font-semibold text-accent">The problem</h2>
-            <p className="text-ink/85 mt-3 leading-relaxed">{ind.pain}</p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="font-display text-[1.5rem] font-semibold text-accent">Our approach</h2>
-            <p className="text-ink/85 mt-3 leading-relaxed">{ind.approach}</p>
-          </Reveal>
-        </Container>
-      </section>
+      <PageHero
+        crumb={{ href: "/industries", label: "Industries" }}
+        here={ind.name}
+        title={ind.headline}
+        lede={ind.pain}
+        media={pageMedia(ind.slug, INDUSTRY_WORK[ind.slug])}
+      >
+        <ButtonGold href="/#contact">Get a Quote</ButtonGold>
+        <Link href="/pricing" className="text-muted text-[0.95rem] hover:text-ink transition-colors">
+          or build your own estimate →
+        </Link>
+      </PageHero>
 
       <section className="py-20 border-t border-rule">
-        <Container>
-          <Reveal>
-            <SectionTitle className="text-[clamp(1.6rem,3.5vw,2.4rem)]">
+        <Container className="grid lg:grid-cols-[1fr_1.3fr] gap-x-16 gap-y-10 items-start">
+          <div>
+            <SectionTitle className="text-[clamp(1.8rem,3.6vw,2.7rem)]">
               What we build for {ind.name.toLowerCase()}
             </SectionTitle>
-          </Reveal>
-          <div className="flex flex-wrap gap-3 mt-8">
-            {ind.services.map((s, i) => (
-              <Reveal key={s} delay={i * 0.06}>
-                <span className="inline-block border border-rule rounded-full px-6 py-2.5 text-[0.9rem] text-ink/85">
-                  {s}
-                </span>
-              </Reveal>
-            ))}
+            <p className="text-muted text-[1.04rem] mt-5 leading-relaxed">{ind.approach}</p>
           </div>
+          <ul className="border-t border-rule">
+            {ind.services.map((s) => (
+              <li key={s} className="border-b border-rule py-5 font-display text-[1.35rem] font-semibold tracking-[-0.01em]">
+                {s}
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
@@ -96,9 +71,9 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         <section className="py-20 border-t border-rule">
           <Container>
             <Reveal>
-              <Eyebrow>Related Work</Eyebrow>
+              <SectionTitle className="text-[clamp(1.8rem,3.6vw,2.7rem)]">The closest work we have</SectionTitle>
             </Reveal>
-            <div className="grid sm:grid-cols-2 gap-6 mt-8 max-w-176">
+            <div className="grid sm:grid-cols-2 gap-6 mt-8">
               {related.map((cs, i) => (
                 <WorkCard key={cs.slug} cs={cs} delay={i * 0.1} />
               ))}
@@ -113,7 +88,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       <section className="py-20 border-t border-rule">
         <Container>
           <Reveal>
-            <Eyebrow>Other Industries</Eyebrow>
+            <h2 className="font-display text-[1.35rem] font-semibold">Other industries</h2>
           </Reveal>
           <div className="flex flex-wrap gap-3 mt-7">
             {INDUSTRIES.filter((i) => i.slug !== ind.slug).map((i, n) => (

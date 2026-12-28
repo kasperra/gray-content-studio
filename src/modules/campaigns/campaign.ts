@@ -138,6 +138,9 @@ export type Campaign = {
   slug: string;
   /** Switches the public page on. An unpublished campaign 404s. */
   published: boolean;
+  /** Advertised on the home page and in the footer. Off once the season has
+      passed, which leaves the page up for links already out in the world. */
+  promoted: boolean;
   themeId: CampaignThemeId;
 
   /** Small all-caps line above the hero headline — where the emoji live. */

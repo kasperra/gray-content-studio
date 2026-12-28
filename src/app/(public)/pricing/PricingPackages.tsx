@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Container } from "@/components/sections";
 import { Eyebrow, SectionTitle } from "@/components/Buttons";
 import { Reveal } from "@/components/Reveal";
 import { emptyBuilderState, type BuilderState } from "@/modules/pricing/EstimateBuilder";
 import { getBundle } from "@/modules/pricing/bundles";
+import { decodeEstimate } from "@/modules/pricing/estimate-link";
 import { PACKAGES, EVENT_PACKAGES, EVENT_UPGRADES, type Package } from "@/content/site";
 import { PublicCalculator } from "./PublicCalculator";
 
@@ -63,10 +64,23 @@ function PackageCard({
   );
 }
 
+function subscribeToHash(cb: () => void) {
+  window.addEventListener("hashchange", cb);
+  return () => window.removeEventListener("hashchange", cb);
+}
+
 export function PricingPackages() {
-  const [state, setState] = useState<BuilderState>(emptyBuilderState());
+  // A shared link carries its estimate in the fragment; the visitor's own edits win.
+  const hash = useSyncExternalStore(subscribeToHash, () => window.location.hash, () => "");
+  const [edits, setState] = useState<BuilderState | null>(null);
+  const state = edits ?? { ...emptyBuilderState(), ...decodeEstimate(hash) };
   const [loaded, setLoaded] = useState<string | undefined>();
   const calculatorRef = useRef<HTMLElement>(null);
+
+  // Whoever opens a shared estimate came for the estimate, not the packages.
+  useEffect(() => {
+    if (decodeEstimate(window.location.hash)) calculatorRef.current?.scrollIntoView({ behavior: "instant" });
+  }, []);
 
   const loadPackage = (bundleId: string) => {
     const bundle = getBundle(bundleId);
@@ -141,7 +155,7 @@ export function PricingPackages() {
                   className="flex items-baseline justify-between gap-4 border-b border-rule py-2.5 text-[0.9rem]"
                 >
                   <span className="text-ink/85">{u.name}</span>
-                  <span className="text-muted whitespace-nowrap">{u.price}</span>
+                  <span className="text-muted text-right sm:whitespace-nowrap">{u.price}</span>
                 </li>
               ))}
             </ul>
@@ -159,8 +173,8 @@ export function PricingPackages() {
             <Eyebrow>Estimate Calculator</Eyebrow>
             <SectionTitle>Build your exact scope</SectionTitle>
             <p className="text-muted text-[1.06rem] max-w-136 mt-4">
-              Check the services you need, set quantities, and watch the estimate update — the same
-              rate card we quote from.
+              Tick what you need and watch the total. It is the same rate card we quote from, and
+              you can send the finished estimate to whoever signs off on it.
             </p>
           </Reveal>
           <PublicCalculator state={state} onChange={setState} />

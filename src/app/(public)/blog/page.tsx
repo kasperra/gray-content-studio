@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BLOG_POSTS } from "@/content/articles";
 import { Container } from "@/components/sections";
-import { Eyebrow } from "@/components/Buttons";
-import { Reveal } from "@/components/Reveal";
 import { SITE_URL as SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -46,10 +44,9 @@ export default function BlogIndexPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="pt-48 pb-10">
+      <section className="pt-40 pb-10">
         <Container>
-          <Eyebrow>Articles</Eyebrow>
-          <h1 className="font-display font-semibold leading-[1.08] tracking-[-0.015em] text-[clamp(2.6rem,7vw,5.5rem)] mt-4">
+          <h1 className="font-display font-semibold leading-[1.02] tracking-[-0.03em] text-[clamp(2.6rem,7vw,5.5rem)]">
             Straight answers
           </h1>
           <p className="text-muted text-[1.06rem] max-w-136 mt-6 leading-relaxed">
@@ -63,37 +60,27 @@ export default function BlogIndexPage() {
       {categories.map((category) => {
         const inCategory = posts.filter((p) => p.category === category);
         return (
-          <section key={category} className="py-14 border-t border-rule">
-            <Container>
-              <h2 className="font-display text-[clamp(1.4rem,3vw,2rem)] font-semibold">{category}</h2>
-              <div className="grid lg:grid-cols-2 gap-6 mt-8">
-                {inCategory.map((p, i) => (
-                  <Reveal key={p.slug} delay={(i % 2) * 0.07}>
+          <section key={category} className="py-16 border-t border-rule">
+            <Container className="grid lg:grid-cols-[1fr_2.4fr] gap-x-16 gap-y-7 items-start">
+              <h2 className="lg:sticky lg:top-28 font-display text-[clamp(1.7rem,3.2vw,2.4rem)] font-semibold tracking-[-0.02em]">
+                {category}
+              </h2>
+              <ul className="border-t border-rule">
+                {inCategory.map((p) => (
+                  <li key={p.slug} className="border-b border-rule">
                     <Link
                       href={`/blog/${p.slug}`}
-                      className="group flex h-full flex-col bg-surface border border-rule rounded-lg p-7 hover:border-accent/60 transition-colors"
+                      className="group grid sm:grid-cols-[1fr_auto] gap-x-10 gap-y-2 py-6 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
-                      <div className="flex items-center gap-3 text-[0.72rem] text-muted">
-                        <span>{p.readMinutes} min read</span>
-                        {p.updated && p.updated !== p.date && (
-                          <span className="text-accent font-semibold uppercase tracking-[0.16em]">
-                            Updated
-                          </span>
-                        )}
-                      </div>
-                      <h3 className="font-display text-[1.3rem] font-semibold mt-2.5 leading-snug transition-colors group-hover:text-accent">
+                      <h3 className="font-display text-[1.35rem] font-semibold leading-tight tracking-[-0.01em] text-balance transition-colors group-hover:text-accent">
                         {p.title}
                       </h3>
-                      <p className="text-muted text-[0.94rem] mt-3 leading-relaxed grow">
-                        {p.description}
-                      </p>
-                      <span className="text-accent text-[0.84rem] font-semibold mt-6 pt-5 border-t border-rule">
-                        Read the answer →
-                      </span>
+                      <span className="text-muted text-[0.9rem] sm:text-right sm:pt-1">{p.readMinutes} min read</span>
+                      <p className="text-muted text-[0.97rem] leading-relaxed max-w-[62ch]">{p.description}</p>
                     </Link>
-                  </Reveal>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </Container>
           </section>
         );
