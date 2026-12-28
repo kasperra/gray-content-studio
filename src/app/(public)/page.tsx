@@ -6,7 +6,6 @@ import { Reveal } from "@/components/Reveal";
 import { ContactForm } from "@/components/ContactForm";
 import { ReelHero } from "@/components/ReelHero";
 import { ServiceScreen } from "@/components/ServiceScreen";
-import { PremiereTeaser } from "@/modules/premiere/PremiereTeaser";
 import { Container, TrustedBy, WorkMosaic, MeetFounder, SectionHead } from "@/components/sections";
 import { SERVICES, PROCESS_STEPS, INDUSTRIES, PACKAGES, FAQS } from "@/content/site";
 import { getCaseStudy } from "@/content/case-studies";
@@ -118,20 +117,6 @@ export default async function HomePage() {
 
       {/* The sale — renders nothing when one isn't running */}
       <SalePromo settings={sale} serverNow={nowMs()} />
-
-      {/* Premiere: the studio's pitch, made out of the visitor's own name. */}
-      <section className="relative isolate overflow-clip py-24 lg:py-32 bg-[radial-gradient(80%_70%_at_50%_100%,var(--color-mahogany),transparent_72%)]">
-        <Container className="max-w-[1000px]">
-          <Reveal className="text-center mb-10">
-            <SectionTitle>Now see your name up there</SectionTitle>
-            <p className="text-ink/80 text-[1.06rem] max-w-[52ch] mx-auto mt-4">
-              Type it in and press play. The trailer is drawn and scored live in your browser, for
-              free.
-            </p>
-          </Reveal>
-          <PremiereTeaser />
-        </Container>
-      </section>
 
       {/* One frame cut into four stages of its own making. */}
       <section className="py-24 lg:py-28 border-t border-rule">
