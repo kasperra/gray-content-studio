@@ -38,10 +38,7 @@ export default async function PortalAssetsPage({
       <PortalHeader email={session.email} />
 
       <div className="w-[min(1200px,92vw)] mx-auto py-12">
-        <Link href="/portal" className="text-muted text-[0.85rem] hover:text-ink transition-colors">
-          ← Dashboard
-        </Link>
-        <h1 className="font-display font-semibold text-[clamp(1.8rem,4vw,2.6rem)] mt-2 mb-2">Your Asset Library</h1>
+        <h1 className="font-display font-semibold tracking-[-0.025em] text-[clamp(2.1rem,4.8vw,3.4rem)] mb-2">Your files</h1>
         <p className="text-muted text-[0.95rem] mb-8 max-w-136">
           Everything we&apos;ve produced for you — searchable, tagged, and always downloadable.
         </p>
@@ -53,7 +50,7 @@ export default async function PortalAssetsPage({
               !activeFolder ? "bg-accent text-bg border-accent" : "border-rule text-muted hover:text-ink"
             }`}
           >
-            All Files
+            All files
           </Link>
           {(folders ?? []).map((f) => (
             <Link
@@ -63,7 +60,7 @@ export default async function PortalAssetsPage({
                 activeFolder?.id === f.id ? "bg-accent text-bg border-accent" : "border-rule text-muted hover:text-ink"
               }`}
             >
-              📁 {f.name}
+              {f.name}
             </Link>
           ))}
         </div>

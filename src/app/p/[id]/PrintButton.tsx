@@ -4,7 +4,7 @@ export function PrintButton() {
   return (
     <button
       onClick={() => window.print()}
-      className="no-print rounded-full bg-[#0b0b0c] text-white font-semibold uppercase text-[0.82rem] tracking-[0.08em] px-8 py-3.5 hover:bg-[#2a2a2e] transition-colors cursor-pointer"
+      className="no-print rounded-full border border-[#1c1a17]/30 px-7 py-4 font-semibold transition-colors hover:border-[#1c1a17] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c1a17]"
     >
       Download PDF
     </button>

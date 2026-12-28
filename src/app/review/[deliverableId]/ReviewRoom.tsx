@@ -28,9 +28,9 @@ type Comment = {
 };
 
 const statusChip: Record<Version["status"], { label: string; cls: string }> = {
-  in_review: { label: "In Review", cls: "text-[#8db4d9] border-[#8db4d9]/40" },
-  changes_requested: { label: "Changes Requested", cls: "text-[#d98a7a] border-[#d98a7a]/40" },
-  approved: { label: "Approved", cls: "text-[#8ec98e] border-[#8ec98e]/40" },
+  in_review: { label: "in review", cls: "text-[#8db4d9]" },
+  changes_requested: { label: "changes requested", cls: "text-[#d98a7a]" },
+  approved: { label: "approved", cls: "text-[#8ec98e]" },
 };
 
 function fmtTime(s: number): string {
@@ -55,6 +55,7 @@ export function ReviewRoom({
   const router = useRouter();
   const videoRef = useRef<HTMLVideoElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const draftRef = useRef<HTMLTextAreaElement>(null);
   const [playback, setPlayback] = useState<{
     versionId: string;
     url: string | null;
@@ -63,6 +64,7 @@ export function ReviewRoom({
   const [draft, setDraft] = useState("");
   const [atTime, setAtTime] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
   const [msg, setMsg] = useState("");
   const [pending, startTransition] = useTransition();
 
@@ -105,6 +107,27 @@ export function ReviewRoom({
       videoRef.current.play().catch(() => {});
     }
   };
+
+  // Space plays, arrows step, C starts a comment. Typing and focused controls
+  // keep their own keys, including the video's.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const v = videoRef.current;
+      if (!v || e.metaKey || e.ctrlKey || e.altKey) return;
+      if ((e.target as HTMLElement).closest("input, textarea, select, button, a, summary, video")) return;
+      if (e.key === " ") {
+        if (v.paused) v.play().catch(() => {});
+        else v.pause();
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        v.currentTime = Math.max(0, v.currentTime + (e.key === "ArrowLeft" ? -1 : 1) * (e.shiftKey ? 5 : 1));
+      } else if (e.key.toLowerCase() === "c") {
+        draftRef.current?.focus();
+      } else return;
+      e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const postComment = () => {
     if (!active || !draft.trim()) return;
@@ -157,15 +180,19 @@ export function ReviewRoom({
 
   const openComments = comments.filter((c) => !c.resolved);
   const resolvedComments = comments.filter((c) => c.resolved);
+  // The note about what's on screen now: the last one passed, for three seconds.
+  const near = openComments.findLast(
+    (c) => c.timestampSeconds !== null && currentTime >= c.timestampSeconds - 0.25 && currentTime < c.timestampSeconds + 3
+  )?.id;
 
   return (
     <>
       <div className="flex items-center justify-between gap-4 flex-wrap mt-2 mb-6">
         <div>
-          <h1 className="font-display text-[1.6rem] font-semibold">{deliverable.title}</h1>
+          <h1 className="font-display text-[clamp(1.9rem,3.6vw,2.8rem)] font-semibold tracking-[-0.025em] leading-[1.08]">{deliverable.title}</h1>
           {active && (
-            <span className={`inline-block mt-2 rounded-full border px-3 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.12em] ${statusChip[active.status].cls}`}>
-              Version {active.version} — {statusChip[active.status].label}
+            <span className="block mt-2 text-[1rem] text-muted">
+              Version {active.version}, <span className={statusChip[active.status].cls}>{statusChip[active.status].label}</span>
             </span>
           )}
         </div>
@@ -210,28 +237,81 @@ export function ReviewRoom({
                   playsInline
                   className="w-full aspect-video"
                   onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+                  onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
                 />
               )}
             </div>
 
+            {/* Every timed note, laid along the film. */}
+            {duration > 0 && (
+              <div className="mt-3">
+                <div className="relative h-11 rounded-md bg-surface">
+                  <div aria-hidden="true" className="absolute inset-y-0 left-0 rounded-l-md bg-surface-2" style={{ width: `${(currentTime / duration) * 100}%` }} />
+                  <input
+                    type="range"
+                    min={0}
+                    max={duration}
+                    step={0.05}
+                    value={currentTime}
+                    onChange={(e) => {
+                      const t = Number(e.target.value);
+                      setCurrentTime(t);
+                      if (videoRef.current) videoRef.current.currentTime = t;
+                    }}
+                    aria-label="Scrub the film"
+                    aria-valuetext={`${fmtTime(currentTime)} of ${fmtTime(duration)}`}
+                    className="reel-range peer absolute inset-0 h-full w-full opacity-0 cursor-ew-resize"
+                  />
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-md outline-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2" />
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-ink" style={{ left: `${(currentTime / duration) * 100}%` }} />
+                  {comments.map(
+                    (c) =>
+                      c.timestampSeconds !== null && (
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() => seek(c.timestampSeconds!)}
+                          title={`${fmtTime(c.timestampSeconds)} ${c.authorName}: ${c.body}`}
+                          aria-label={`Jump to the note at ${fmtTime(c.timestampSeconds)}: ${c.body}`}
+                          style={{ left: `${Math.min(100, (c.timestampSeconds / duration) * 100)}%` }}
+                          className="group absolute top-1/2 grid h-11 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-accent"
+                        >
+                          <span
+                            className={`block h-3.5 w-3.5 rounded-full border-2 border-bg transition-transform group-hover:scale-150 ${
+                              c.resolved ? "bg-muted" : "bg-accent"
+                            } ${near === c.id ? "scale-150" : ""}`}
+                          />
+                        </button>
+                      )
+                  )}
+                </div>
+                <p className="flex flex-wrap justify-between gap-x-6 mt-2 text-[0.88rem] text-muted">
+                  <span className="tabular-nums">
+                    {fmtTime(currentTime)} of {fmtTime(duration)}
+                  </span>
+                  <span className="max-lg:hidden">Space plays, arrows step a second, C adds a note</span>
+                </p>
+              </div>
+            )}
+
             {/* Decision bar */}
-            <div className="flex items-center gap-3 flex-wrap mt-4">
+            <div className="flex items-center gap-3 flex-wrap mt-6">
               {active.status !== "approved" && (
                 <button
                   disabled={pending}
                   onClick={() => decide("approved")}
-                  className="rounded-full bg-[#8ec98e] text-bg border border-[#8ec98e] font-semibold uppercase text-[0.8rem] tracking-[0.08em] px-6 py-2.5 hover:bg-transparent hover:text-[#8ec98e] transition-all disabled:opacity-60 cursor-pointer"
+                  className="rounded-full bg-[#8ec98e] text-bg border border-[#8ec98e] font-semibold text-[0.98rem] px-6 py-3 hover:bg-transparent hover:text-[#8ec98e] transition-all disabled:opacity-60 cursor-pointer"
                 >
-                  ✓ Approve This Version
+                  Approve this version
                 </button>
               )}
               {active.status === "in_review" && (
                 <button
                   disabled={pending}
                   onClick={() => decide("changes_requested")}
-                  className="rounded-full border border-rule text-ink font-semibold uppercase text-[0.8rem] tracking-[0.08em] px-6 py-2.5 hover:border-[#d98a7a] hover:text-[#d98a7a] transition-colors disabled:opacity-60 cursor-pointer"
+                  className="rounded-full border border-rule text-ink font-semibold text-[0.98rem] px-6 py-3 hover:border-[#d98a7a] hover:text-[#d98a7a] transition-colors disabled:opacity-60 cursor-pointer"
                 >
-                  Request Changes
+                  Request changes
                 </button>
               )}
               {msg && <p className="text-muted text-[0.85rem]" role="status">{msg}</p>}
@@ -264,42 +344,49 @@ export function ReviewRoom({
           {/* Comment rail */}
           <aside className="bg-surface border border-rule rounded-lg p-5 lg:sticky lg:top-6">
             <h2 className="font-display text-[1.15rem] font-semibold mb-4">
-              Feedback {openComments.length > 0 && <span className="text-accent">({openComments.length} open)</span>}
+              Notes {openComments.length > 0 && <span className="text-muted font-normal">{openComments.length} open</span>}
             </h2>
 
             <div className="grid gap-2.5 mb-5">
               <textarea
+                ref={draftRef}
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
+                /* Hold the frame being written about, so the pin stays on it. */
+                onFocus={() => atTime && videoRef.current?.pause()}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) postComment();
+                }}
                 rows={3}
-                placeholder="What should change? Be specific — timestamps help."
-                className="w-full font-body text-[0.9rem] text-ink bg-bg border border-rule rounded px-3.5 py-2.5 resize-y focus:outline-none focus:border-accent"
+                aria-label="Your note"
+                placeholder="What should change here?"
+                className="w-full font-body text-base text-ink bg-bg border border-rule rounded-md px-3.5 py-2.5 placeholder:text-muted resize-y focus:outline-none focus:border-accent"
               />
-              <label className="flex items-center gap-2 text-[0.82rem] text-muted cursor-pointer select-none">
+              <label className="flex items-center gap-2 text-[0.92rem] text-muted cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={atTime}
                   onChange={(e) => setAtTime(e.target.checked)}
                   className="accent-[var(--color-accent)] w-4 h-4"
                 />
-                Pin to current time ({fmtTime(currentTime)})
+                Pin to this moment, {fmtTime(currentTime)}
               </label>
               <button
                 disabled={pending || !draft.trim()}
                 onClick={postComment}
-                className="rounded-full bg-accent text-bg border border-accent font-semibold uppercase text-[0.78rem] tracking-[0.08em] px-5 py-2 hover:bg-transparent hover:text-accent transition-all disabled:opacity-50 cursor-pointer justify-self-start"
+                className="rounded-full bg-accent text-bg border border-accent font-semibold text-[0.95rem] px-5 py-2.5 hover:bg-transparent hover:text-accent transition-all disabled:opacity-50 cursor-pointer justify-self-start"
               >
-                Post Comment
+                Add note
               </button>
             </div>
 
             {comments.length === 0 && (
-              <p className="text-muted text-[0.88rem]">No feedback yet on this version.</p>
+              <p className="text-muted text-[0.88rem]">No notes on this version yet.</p>
             )}
 
             <ul className="space-y-3">
               {openComments.map((c) => (
-                <CommentCard key={c.id} c={c} isAdmin={isAdmin} deliverableId={deliverable.id} onSeek={seek} pending={pending} startTransition={startTransition} router={router} />
+                <CommentCard key={c.id} c={c} lit={near === c.id} isAdmin={isAdmin} deliverableId={deliverable.id} onSeek={seek} pending={pending} startTransition={startTransition} router={router} />
               ))}
             </ul>
 
@@ -324,6 +411,7 @@ export function ReviewRoom({
 
 function CommentCard({
   c,
+  lit = false,
   isAdmin,
   deliverableId,
   onSeek,
@@ -332,6 +420,8 @@ function CommentCard({
   router,
 }: {
   c: Comment;
+  /** The film is at this note's moment. */
+  lit?: boolean;
   isAdmin: boolean;
   deliverableId: string;
   onSeek: (t: number) => void;
@@ -340,22 +430,22 @@ function CommentCard({
   router: { refresh: () => void };
 }) {
   return (
-    <li className="border border-rule rounded-md p-3.5">
+    <li className={`border rounded-md p-4 transition-colors ${lit ? "border-accent bg-accent-soft" : "border-rule"}`}>
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[0.8rem] font-semibold">{c.authorName}</span>
+        <span className="text-[0.92rem] font-semibold">{c.authorName}</span>
         {c.timestampSeconds != null && (
           <button
             onClick={() => onSeek(c.timestampSeconds!)}
             className="rounded bg-accent-soft text-accent text-[0.78rem] font-semibold px-2 py-0.5 tabular-nums hover:bg-accent hover:text-bg transition-colors cursor-pointer"
             aria-label={`Jump to ${fmtTime(c.timestampSeconds)}`}
           >
-            ▶ {fmtTime(c.timestampSeconds)}
+            {fmtTime(c.timestampSeconds)}
           </button>
         )}
       </div>
-      <p className="text-[0.88rem] text-ink/90 mt-1.5 whitespace-pre-wrap">{c.body}</p>
+      <p className="text-[0.98rem] leading-relaxed text-ink/90 mt-1.5 whitespace-pre-wrap">{c.body}</p>
       <div className="flex items-center justify-between gap-3 mt-2">
-        <span className="text-[0.72rem] text-muted">
+        <span className="text-[0.86rem] text-muted">
           {new Date(c.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
         </span>
         {isAdmin && (
@@ -367,7 +457,7 @@ function CommentCard({
                 router.refresh();
               })
             }
-            className="text-[0.75rem] text-muted hover:text-accent transition-colors cursor-pointer"
+            className="text-[0.88rem] text-muted hover:text-accent transition-colors cursor-pointer"
           >
             {c.resolved ? "Reopen" : "Mark resolved"}
           </button>
