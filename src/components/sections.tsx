@@ -1,8 +1,11 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "./Reveal";
 import { Eyebrow, SectionTitle } from "./Buttons";
+import { FilmPreview } from "./FilmPreview";
 import { CLIENTS, FOUNDER } from "@/content/site";
+import { FILMS } from "@/content/reel";
 import type { CaseStudy } from "@/content/case-studies";
 
 export function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -13,8 +16,8 @@ export function Container({ children, className = "" }: { children: React.ReactN
 export function TrustedBy() {
   const marks = [...CLIENTS, ...CLIENTS]; // duplicated for seamless loop
   return (
-    <section aria-label="Clients we have worked with" className="py-[4.4rem] border-y border-rule">
-      <Eyebrow className="text-center mb-10">Trusted By</Eyebrow>
+    <section aria-label="Clients we have worked with" className="py-12 border-y border-rule">
+      <h2 className="sr-only">Trusted by</h2>
       <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] group">
         <div className="flex items-center gap-[4.5rem] w-max animate-marquee group-hover:[animation-play-state:paused]">
           {marks.map((c, i) => (
@@ -34,56 +37,76 @@ export function TrustedBy() {
   );
 }
 
-export function WorkCard({ cs, delay = 0 }: { cs: CaseStudy; delay?: number }) {
+/** A project, shown as its frame. Ones with a finished film play it on hover. */
+export function WorkCard({
+  cs,
+  delay = 0,
+  className = "",
+  sizes = "(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw",
+  heightCls = "aspect-16/10",
+}: {
+  cs: CaseStudy;
+  delay?: number;
+  className?: string;
+  sizes?: string;
+  /** Mosaic rows pass a fixed height so unequal widths still line up. */
+  heightCls?: string;
+}) {
+  const film = FILMS.has(cs.slug);
   return (
-    <Reveal delay={delay}>
+    <Reveal delay={delay} className={className}>
       <Link
         href={`/work/${cs.slug}`}
-        className="group relative block aspect-4/5 overflow-hidden rounded-md bg-surface"
+        className="group block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
-        {cs.logo ? (
-          <div className="absolute inset-0 flex items-center justify-center p-8 bg-[radial-gradient(120%_90%_at_20%_10%,var(--color-accent-soft),transparent_60%),linear-gradient(160deg,var(--color-surface-2),var(--color-bg))]">
-            {/* Logos carry their own background (Anthem white, iHeart black), so the
-                tile just clips them — no forced white plate. */}
-            <span className="w-[74%] max-w-[230px] rounded-xl overflow-hidden flex items-center justify-center shadow-[0_10px_40px_rgba(0,0,0,0.35)] transition-transform duration-700 group-hover:scale-[1.05]">
+        <ViewTransition name={`film-${cs.slug}`} share="film" default="none">
+          <div className={`relative overflow-hidden rounded-md bg-surface ${heightCls}`}>
+            {cs.image && (
               <Image
-                src={cs.logo}
-                alt={`${cs.client} logo`}
-                width={230}
-                height={230}
-                sizes="(max-width: 720px) 60vw, 20vw"
-                className="object-contain w-full h-auto"
+                src={cs.image}
+                alt={`${cs.client}: ${cs.title}`}
+                fill
+                sizes={sizes}
+                className="object-cover object-[50%_30%] transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
               />
-            </span>
+            )}
+            {film && <FilmPreview src={`/video/preview/${cs.slug}.mp4`} />}
           </div>
-        ) : cs.image ? (
-          <div className="absolute inset-0 animate-cardpan">
-            <Image
-              src={cs.image}
-              alt={`${cs.client} — ${cs.title}`}
-              fill
-              sizes="(max-width: 720px) 92vw, (max-width: 960px) 46vw, 30vw"
-              className="object-cover grayscale contrast-105 scale-[1.01] transition-all duration-700 group-hover:grayscale-0 group-hover:scale-[1.07]"
-            />
-          </div>
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center p-6 bg-[radial-gradient(120%_90%_at_20%_10%,var(--color-accent-soft),transparent_60%),linear-gradient(160deg,var(--color-surface-2),var(--color-bg))]">
-            <span className="font-display text-[clamp(1.5rem,2.6vw,2.1rem)] uppercase tracking-[0.1em] text-center text-muted leading-tight transition-colors group-hover:text-accent">
-              {cs.client}
-            </span>
-          </div>
-        )}
-        <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-bg/92 to-transparent">
-          <span className="block text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-accent">
+        </ViewTransition>
+        <div className="flex items-baseline justify-between gap-4 mt-4">
+          <h3 className="font-display text-[1.25rem] font-semibold tracking-[-0.01em] leading-tight transition-colors group-hover:text-accent">
+            {cs.client}
+          </h3>
+          <span className="shrink-0 text-muted text-[0.86rem]">
             {cs.categoryLabel}
-          </span>
-          <span className="block font-display text-[1.3rem] font-semibold">{cs.client}</span>
-          <span className="block text-muted text-[0.86rem] max-h-0 opacity-0 overflow-hidden transition-all duration-500 group-hover:max-h-20 group-hover:opacity-100">
-            {cs.summary}
+            {film && ", film"}
           </span>
         </div>
+        <p className="text-muted text-[0.94rem] mt-1">{cs.title}</p>
       </Link>
     </Reveal>
+  );
+}
+
+/** Alternating wide and narrow pairs, the way a contact sheet gets marked up. */
+export function WorkMosaic({ items }: { items: CaseStudy[] }) {
+  return (
+    <div className="grid lg:grid-cols-12 gap-x-6 gap-y-14">
+      {items.map((cs, i) => {
+        const last = i === items.length - 1 && i % 2 === 0;
+        const wide = i % 4 === 0 || i % 4 === 3;
+        return (
+          <WorkCard
+            key={cs.slug}
+            cs={cs}
+            delay={i % 2 ? 0.12 : 0}
+            className={last ? "lg:col-span-12" : wide ? "lg:col-span-7" : "lg:col-span-5"}
+            heightCls="aspect-16/10 lg:aspect-auto lg:h-[clamp(300px,30vw,400px)]"
+            sizes={last ? "92vw" : "(max-width: 1024px) 92vw, 56vw"}
+          />
+        );
+      })}
+    </div>
   );
 }
 
@@ -125,13 +148,13 @@ export function SectionHead({
   title,
   lede,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   lede?: string;
 }) {
   return (
     <Reveal className="mb-14">
-      <Eyebrow>{eyebrow}</Eyebrow>
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <SectionTitle>{title}</SectionTitle>
       {lede && <p className="text-muted text-[1.06rem] max-w-136 mt-4">{lede}</p>}
     </Reveal>

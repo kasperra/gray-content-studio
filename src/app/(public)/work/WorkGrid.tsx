@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CASE_STUDIES, CATEGORIES } from "@/content/case-studies";
-import { WorkCard } from "@/components/sections";
+import { WorkMosaic } from "@/components/sections";
 
 export function WorkGrid() {
   const [filter, setFilter] = useState<string>("all");
@@ -14,6 +14,7 @@ export function WorkGrid() {
         {CATEGORIES.map((cat) => (
           <button
             key={cat.id}
+            aria-pressed={filter === cat.id}
             onClick={() => setFilter(cat.id)}
             className={`rounded-full border px-[1.4em] py-[0.55em] text-[0.82rem] font-medium uppercase tracking-[0.12em] transition-colors cursor-pointer ${
               filter === cat.id
@@ -25,11 +26,7 @@ export function WorkGrid() {
           </button>
         ))}
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {visible.map((cs, i) => (
-          <WorkCard key={cs.slug} cs={cs} delay={(i % 3) * 0.08} />
-        ))}
-      </div>
+      <WorkMosaic items={visible} />
     </>
   );
 }

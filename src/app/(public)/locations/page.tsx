@@ -14,7 +14,6 @@ export default function LocationsHubPage() {
   return (
     <LandingHub
       kind="location"
-      eyebrow="Service Areas"
       h1="Where we shoot, and what the drive costs"
       lede="Based at 815 Porter Street in Richmond. The first 25 round-trip miles are included and the rest bills at 75 cents a mile — so every page below publishes the actual travel figure rather than hiding it in a quote."
       question="What areas does Gray Content Studio serve?"

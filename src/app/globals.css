@@ -69,7 +69,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -77,29 +77,62 @@ body {
   color: var(--color-bg);
 }
 
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.8s var(--ease-out-expo),
-    transform 0.8s var(--ease-out-expo);
-  transition-delay: var(--reveal-delay, 0s);
+/* Scroll reveal. Tied to the scroll position rather than fired by it, so there
+   is no hidden state to get stuck in: unsupported browsers just show the page. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--reveal-delay, 0) * 70%) entry calc(45% + var(--reveal-delay, 0) * 90%);
+    }
+  }
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: none;
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+
+/* The reel's playhead tracks the pointer exactly only if the thumb has no width. */
+.reel-range {
+  appearance: none;
+  margin: 0;
+  touch-action: pan-y;
+}
+.reel-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+}
+.reel-range::-moz-range-thumb {
+  width: 1px;
+  border: 0;
+}
+
+/* Opening a project: its frame travels from the grid into the case study. */
+::view-transition-group(.film) {
+  animation-duration: 480ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+::view-transition-old(.film),
+::view-transition-new(.film) {
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
   .animate-kenburns,
   .animate-marquee,

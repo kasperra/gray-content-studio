@@ -14,7 +14,6 @@ export default function AudienceHubPage() {
   return (
     <LandingHub
       kind="audience"
-      eyebrow="Who We Work With"
       h1="Find the version of this built for your job"
       lede="A planner needs different footage from an ad manager, who needs something different again from a development director. Here is what the engagement looks like from where you are sitting."
       question="Who does Gray Content Studio work with?"

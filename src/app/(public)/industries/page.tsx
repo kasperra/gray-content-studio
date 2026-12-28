@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { INDUSTRIES } from "@/content/site";
 import { Container } from "@/components/sections";
-import { Eyebrow, ButtonGold } from "@/components/Buttons";
-import { Reveal } from "@/components/Reveal";
+import { ButtonGold } from "@/components/Buttons";
+import { IndexScreen } from "@/components/IndexScreen";
+import { INDUSTRY_WORK, pageMedia } from "@/content/page-media";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -37,10 +38,9 @@ export default function IndustriesPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="pt-48 pb-16">
+      <section className="pt-40 pb-16">
         <Container>
-          <Eyebrow>Industries</Eyebrow>
-          <h1 className="font-display font-semibold leading-[1.08] tracking-[-0.015em] text-[clamp(2.6rem,7vw,5.5rem)] mt-4 max-w-[15ch]">
+          <h1 className="font-display font-semibold leading-[1.02] tracking-[-0.03em] text-[clamp(2.6rem,7vw,5.5rem)] max-w-[15ch]">
             Every industry sells differently
           </h1>
           <p className="text-muted text-[1.06rem] max-w-136 mt-5">
@@ -53,39 +53,23 @@ export default function IndustriesPage() {
 
       <section className="pb-28">
         <Container>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {INDUSTRIES.map((ind, i) => (
-              <Reveal key={ind.slug} delay={(i % 3) * 0.08}>
-                <Link
-                  href={`/industries/${ind.slug}`}
-                  className="group flex h-full flex-col rounded-lg border border-rule bg-surface p-7 transition-colors hover:border-accent/50"
-                >
-                  <h2 className="font-display text-[1.22rem] font-semibold leading-snug transition-colors group-hover:text-accent">
-                    {ind.name}
-                  </h2>
-                  <p className="text-accent text-[0.92rem] mt-2.5 leading-snug">{ind.headline}</p>
-                  <p className="text-muted text-[0.9rem] mt-4 leading-relaxed">{ind.pain}</p>
-                  <ul className="mt-5 space-y-1.5">
-                    {ind.services.slice(0, 3).map((s) => (
-                      <li key={s} className="flex gap-2 text-[0.85rem] text-ink/75">
-                        <span className="text-accent shrink-0">—</span>
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                  <span className="text-accent text-[0.85rem] font-semibold mt-6 pt-5 border-t border-rule">
-                    See how we shoot it →
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+          <IndexScreen
+            groups={[
+              {
+                items: INDUSTRIES.map((ind) => ({
+                  href: `/industries/${ind.slug}`,
+                  title: ind.name,
+                  text: `${ind.headline}. ${ind.pain}`,
+                  media: pageMedia(ind.slug, INDUSTRY_WORK[ind.slug]),
+                })),
+              },
+            ]}
+          />
         </Container>
       </section>
 
       <section className="text-center py-24 border-t border-rule bg-[radial-gradient(60%_80%_at_50%_100%,var(--color-accent-soft),transparent_60%)]">
         <Container>
-          <Eyebrow>Not Listed?</Eyebrow>
           <h2 className="font-display font-semibold text-[clamp(2rem,4.5vw,3.2rem)] mt-2">
             We have probably shot something close
           </h2>

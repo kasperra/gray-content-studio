@@ -138,7 +138,7 @@ export function Nav() {
                 href={l.href}
                 aria-current={active ? "page" : undefined}
                 className={`relative shrink-0 whitespace-nowrap text-[0.88rem] font-medium tracking-[0.06em] rounded-sm transition-colors ${focusRing} ${
-                  active ? "text-ink" : "text-muted hover:text-ink"
+                  active ? "text-ink" : "text-ink/75 hover:text-ink"
                 } after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-accent after:transition-all after:duration-300 ${
                   active ? "after:w-full" : "after:w-0 hover:after:w-full"
                 }`}

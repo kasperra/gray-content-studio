@@ -2,7 +2,7 @@
    into the CRM lead + proposal builder). Shared between client + server code. */
 
 import { computeEstimate, type Estimate } from "./compute";
-import { money, DEFAULT_DEPOSIT_PCT, type RushId } from "./data";
+import { findService, money, DEFAULT_DEPOSIT_PCT, type RushId } from "./data";
 
 export type EstimateDraft = {
   selections: Record<string, number>;
@@ -116,6 +116,38 @@ export function parseDraft(json: string): EstimateDraft | null {
   } catch {
     return null;
   }
+}
+
+/* ---------- Share links ----------
+
+   An estimate packed into the URL fragment, so it can be sent to whoever signs
+   off on it. Fragments never reach the server, and a link carries quantities
+   only: prices always come from the live rate card. */
+
+export function encodeEstimate(draft: EstimateDraft): string {
+  const q = new URLSearchParams();
+  q.set(
+    "e",
+    Object.entries(draft.selections)
+      .map(([id, qty]) => `${id}*${qty}`)
+      .join("~")
+  );
+  if (draft.rushId !== "none") q.set("r", draft.rushId);
+  if (draft.travelMiles > 0) q.set("mi", String(draft.travelMiles));
+  return q.toString();
+}
+
+/** Null unless the fragment holds at least one line that is on the rate card. */
+export function decodeEstimate(fragment: string): EstimateDraft | null {
+  const q = new URLSearchParams(fragment.replace(/^#/, ""));
+  const selections: Record<string, number> = {};
+  for (const part of (q.get("e") ?? "").split("~")) {
+    const [id, qty] = part.split("*");
+    if (findService(id)) selections[id] = Number(qty);
+  }
+  return parseDraft(
+    JSON.stringify({ selections, rushId: q.get("r"), travelMiles: Number(q.get("mi")) })
+  );
 }
 
 /** Recompute totals from a draft using the canonical rate card (never trust client math). */

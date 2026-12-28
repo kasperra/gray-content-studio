@@ -206,7 +206,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "corporate",
     categoryLabel: "Corporate",
     year: "2024",
-    image: "/img/llflooring.jpg",
+    image: "/img/work/ll-flooring.jpg",
     summary:
       "Internal videos, monthly social content, and TV commercial motion graphics for a national flooring retailer.",
     challenge:

@@ -14,7 +14,6 @@ export default function ServicesHubPage() {
   return (
     <LandingHub
       kind="service"
-      eyebrow="Services"
       h1="Twenty services, one published rate card"
       lede="Production, post, photography, and social — each one with what it includes, what it costs, and what actually arrives at the end. No discovery call required to find out a price."
       question="What services does Gray Content Studio offer?"
