@@ -8,19 +8,14 @@ type Deliverable = {
   title: string;
   status: "pending" | "in_review" | "approved" | "delivered";
   storagePath: string | null;
-  hasReview?: boolean;
-};
-
-const statusStyle: Record<Deliverable["status"], string> = {
-  pending: "border-rule text-muted",
-  in_review: "border-[#8db4d9]/40 text-[#8db4d9]",
-  approved: "border-[#8ec98e]/40 text-[#8ec98e]",
-  delivered: "border-accent/50 text-accent",
+  /** The newest cut in the review room, if there is one. */
+  version: number | null;
+  changesRequested: boolean;
 };
 
 const statusLabel: Record<Deliverable["status"], string> = {
   pending: "In production",
-  in_review: "Ready for review",
+  in_review: "Ready for you to review",
   approved: "Approved",
   delivered: "Delivered",
 };
@@ -30,7 +25,7 @@ export function DeliverableList({ deliverables }: { deliverables: Deliverable[] 
 
   if (!deliverables.length) {
     return (
-      <p className="text-muted text-[0.9rem]">
+      <p className="text-muted text-[1rem] leading-relaxed max-w-136">
         Your files will appear here as they&apos;re ready — review cuts first, final masters on
         approval.
       </p>
@@ -50,34 +45,48 @@ export function DeliverableList({ deliverables }: { deliverables: Deliverable[] 
   };
 
   return (
-    <ul className="space-y-3">
-      {deliverables.map((d) => (
-        <li key={d.id} className="flex items-center justify-between gap-4 border border-rule rounded-md px-4 py-3 flex-wrap">
-          <span className="font-medium text-[0.95rem]">{d.title}</span>
-          <div className="flex items-center gap-2.5">
-            <span className={`rounded-full border px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.1em] ${statusStyle[d.status]}`}>
-              {statusLabel[d.status]}
-            </span>
-            {d.hasReview && (
-              <a
-                href={`/review/${d.id}`}
-                className="rounded-full border border-accent/50 text-accent text-[0.75rem] font-semibold uppercase tracking-[0.08em] px-4 py-1.5 hover:bg-accent hover:text-bg transition-colors"
-              >
-                Review & Comment
-              </a>
-            )}
-            {d.storagePath && (
-              <button
-                onClick={() => download(d)}
-                disabled={busy === d.id}
-                className="rounded-full bg-accent text-bg border border-accent text-[0.75rem] font-semibold uppercase tracking-[0.08em] px-4 py-1.5 hover:bg-transparent hover:text-accent transition-all disabled:opacity-60 cursor-pointer"
-              >
-                {busy === d.id ? "…" : "Download"}
-              </button>
-            )}
-          </div>
-        </li>
-      ))}
+    <ul className="border-t border-rule">
+      {deliverables.map((d) => {
+        const yours = d.status === "in_review" && d.version !== null && !d.changesRequested;
+        return (
+          <li key={d.id} className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b border-rule py-6">
+            <div>
+              <h3 className="font-display text-[1.25rem] font-semibold tracking-[-0.01em]">{d.title}</h3>
+              <p className={`text-[0.95rem] mt-1 ${yours ? "text-accent" : d.status === "approved" || d.status === "delivered" ? "text-[#8ec98e]" : "text-muted"}`}>
+                {d.changesRequested && d.status === "in_review" ? (
+                  `We're making your changes to version ${d.version}`
+                ) : (
+                  <>
+                    {statusLabel[d.status]}
+                    {d.version !== null && <span className="text-muted">, version {d.version}</span>}
+                  </>
+                )}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              {d.version !== null && (
+                <a
+                  href={`/review/${d.id}`}
+                  className={`rounded-full border border-accent px-5 py-2.5 text-[0.95rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    yours ? "bg-accent text-bg hover:bg-transparent hover:text-accent" : "text-accent hover:bg-accent hover:text-bg"
+                  }`}
+                >
+                  {yours ? "Watch and comment" : "Open review room"}
+                </a>
+              )}
+              {d.storagePath && (
+                <button
+                  onClick={() => download(d)}
+                  disabled={busy === d.id}
+                  className="rounded-full border border-rule px-5 py-2.5 text-[0.95rem] font-semibold transition-colors hover:border-accent hover:text-accent disabled:opacity-60 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {busy === d.id ? "Preparing" : "Download"}
+                </button>
+              )}
+            </div>
+          </li>
+        );
+      })}
     </ul>
   );
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { userDb } from "@/lib/db";
 import { PortalHeader } from "../PortalHeader";
@@ -27,11 +26,8 @@ export default async function PortalSocialPage() {
       <PortalHeader email={session.email} />
 
       <div className="w-[min(1200px,92vw)] mx-auto py-12">
-        <Link href="/portal" className="text-muted text-[0.85rem] hover:text-ink transition-colors">
-          ← Dashboard
-        </Link>
-        <h1 className="font-display font-semibold text-[clamp(1.8rem,4vw,2.6rem)] mt-2 mb-8">
-          Social Workspace
+        <h1 className="font-display font-semibold tracking-[-0.025em] text-[clamp(2.1rem,4.8vw,3.4rem)] mb-8">
+          Social workspace
         </h1>
 
         <SocialWorkspace

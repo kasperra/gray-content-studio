@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/Nav";
+import { PortalNav } from "./PortalNav";
 import { SignOutButton } from "./SignOutButton";
 
 /**
@@ -17,6 +18,9 @@ export function PortalHeader({
     <header className="border-b border-rule">
       <div className="w-[min(1200px,92vw)] mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 sm:h-[76px] sm:flex-nowrap sm:py-0">
         <Wordmark />
+        <div className="max-sm:order-last max-sm:w-full sm:mr-auto sm:pl-8">
+          <PortalNav />
+        </div>
         <div className="flex min-w-0 items-center gap-3 sm:gap-5">
           {email && (
             <span className="text-muted text-[0.85rem] hidden md:inline truncate max-w-[24ch]">

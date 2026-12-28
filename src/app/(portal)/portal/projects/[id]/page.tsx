@@ -3,8 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { userDb } from "@/lib/db";
-import { STAGES, stageIndex } from "@/modules/projects/stages";
+import { longDay } from "@/modules/projects/dates";
+import { phaseNow } from "@/modules/projects/stages";
+import { PhaseTrack } from "../../PhaseTrack";
 import { PortalHeader } from "../../PortalHeader";
+import { Updates, type Update } from "../../Updates";
 import { DeliverableList } from "./DeliverableList";
 
 export const metadata: Metadata = {
@@ -24,81 +27,56 @@ export default async function PortalProjectPage({ params }: { params: Promise<{ 
   const [{ data: deliverables }, { data: activities }] = await Promise.all([
     db
       .from("deliverables")
-      .select("id, title, status, storage_path, review_versions(id)")
+      .select("id, title, status, storage_path, review_versions(version, status)")
       .eq("project_id", id)
       .order("created_at", { ascending: false }),
     db.from("activities").select("body, created_at").eq("project_id", id).order("created_at", { ascending: false }).limit(15),
   ]);
 
-  const currentIdx = stageIndex(project.stage);
-
   return (
     <main className="min-h-svh">
-      <PortalHeader email={session.email} />
+      <PortalHeader email={session.email} isAdmin={session.role === "admin"} />
 
-      <div className="w-[min(1200px,92vw)] mx-auto py-12">
-        <Link href="/portal" className="text-muted text-[0.85rem] hover:text-ink transition-colors">
-          ← All projects
+      <div className="w-[min(1200px,92vw)] mx-auto pt-12 pb-24">
+        <Link href="/portal" className="text-muted text-[0.95rem] underline decoration-rule underline-offset-4 hover:text-accent transition-colors">
+          All projects
         </Link>
-        <h1 className="font-display font-semibold text-[clamp(1.8rem,4vw,2.6rem)] mt-2">{project.title}</h1>
-        {project.description && <p className="text-muted mt-2 max-w-136">{project.description}</p>}
-        {project.due_date && <p className="text-muted text-[0.88rem] mt-1">Target delivery: {project.due_date}</p>}
+        <h1 className="font-display font-semibold tracking-[-0.03em] leading-[1.04] text-balance text-[clamp(2.3rem,5.4vw,4.2rem)] mt-4">
+          {project.title}
+        </h1>
+        {project.description && <p className="text-muted text-[1.05rem] mt-5 max-w-[62ch] leading-relaxed">{project.description}</p>}
 
-        {/* Stage timeline */}
-        <section className="mt-8" aria-label="Production progress">
-          <ol className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2">
-            {STAGES.map((s, i) => (
-              <li
-                key={s.id}
-                className={`rounded-md border px-3 py-2.5 text-[0.78rem] font-semibold ${
-                  i < currentIdx
-                    ? "border-accent/30 text-accent/70 bg-accent-soft"
-                    : i === currentIdx
-                      ? "border-accent text-bg bg-accent"
-                      : "border-rule text-muted"
-                }`}
-              >
-                <span className="block text-[0.65rem] font-normal opacity-70">Step {i + 1}</span>
-                {s.label}
-                {i === currentIdx && <span className="block text-[0.65rem] font-normal mt-0.5">← You are here</span>}
-              </li>
-            ))}
-          </ol>
+        <section className="mt-12">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 mb-5">
+            <h2 className="font-display text-[1.35rem] font-semibold tracking-[-0.015em]">{phaseNow(project.stage)}</h2>
+            {project.due_date && <p className="text-muted text-[0.98rem]">Target delivery {longDay(project.due_date)}</p>}
+          </div>
+          <PhaseTrack stage={project.stage} large />
         </section>
 
-        <div className="grid lg:grid-cols-[1.5fr_1fr] gap-8 mt-10 items-start">
-          <section className="bg-surface border border-rule rounded-lg p-6">
-            <h2 className="font-display text-[1.25rem] font-semibold mb-4">Deliverables</h2>
+        <div className="grid lg:grid-cols-[1.7fr_1fr] gap-x-16 gap-y-14 mt-16 items-start">
+          <section>
+            <h2 className="font-display text-[1.7rem] font-semibold tracking-[-0.02em] mb-5">Deliverables</h2>
             <DeliverableList
-              deliverables={(deliverables ?? []).map((d) => ({
-                id: d.id,
-                title: d.title,
-                status: d.status,
-                storagePath: d.storage_path,
-                hasReview: ((d.review_versions as unknown as { id: string }[]) ?? []).length > 0,
-              }))}
+              deliverables={(deliverables ?? []).map((d) => {
+                const latest = [...((d.review_versions as unknown as { version: number; status: string }[]) ?? [])].sort(
+                  (a, b) => b.version - a.version
+                )[0];
+                return {
+                  id: d.id,
+                  title: d.title,
+                  status: d.status,
+                  storagePath: d.storage_path,
+                  version: latest?.version ?? null,
+                  changesRequested: latest?.status === "changes_requested",
+                };
+              })}
             />
           </section>
 
-          <section className="bg-surface border border-rule rounded-lg p-6">
-            <h2 className="font-display text-[1.15rem] font-semibold mb-4">Project Updates</h2>
-            {!activities?.length ? (
-              <p className="text-muted text-[0.88rem]">No updates yet.</p>
-            ) : (
-              <ul className="space-y-2.5">
-                {activities.map((a, i) => (
-                  <li key={i} className="text-[0.86rem] text-muted flex gap-3">
-                    <span className="text-accent shrink-0">·</span>
-                    <span>
-                      {a.body}
-                      <span className="block text-[0.73rem] opacity-70">
-                        {new Date(a.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
+          <section>
+            <h2 className="font-display text-[1.35rem] font-semibold tracking-[-0.015em] mb-4">Project updates</h2>
+            <Updates items={activities as Update[] | null} empty="No updates yet." />
           </section>
         </div>
       </div>

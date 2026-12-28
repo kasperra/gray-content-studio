@@ -3,6 +3,11 @@ import { notFound } from "next/navigation";
 import { adminDb, dbConfigured } from "@/lib/db";
 import { money } from "@/modules/pricing/data";
 import type { LineItem } from "@/modules/pricing/compute";
+import { Screen } from "@/components/Screen";
+import { Wordmark } from "@/components/Nav";
+import { LEGAL } from "@/content/legal";
+import { SERVICE_MEDIA, type Media } from "@/content/reel";
+import { longDay } from "@/modules/projects/dates";
 import { PrintButton } from "./PrintButton";
 
 export const metadata: Metadata = {
@@ -19,6 +24,19 @@ async function getProposal(publicId: string) {
   return data;
 }
 
+/** What the screen shows: our footage of the kind of work being quoted. */
+const CATEGORY_MEDIA: Record<string, Media> = {
+  "Event Coverage": SERVICE_MEDIA["/event-coverage"],
+  Photography: SERVICE_MEDIA["/services/photography"],
+  "Social Media Management": SERVICE_MEDIA["/services/social-media-video"],
+  "Content Packages": SERVICE_MEDIA["/services/social-media-video"],
+  "Post-Production": SERVICE_MEDIA["/services/video-editing"],
+  Production: SERVICE_MEDIA["/services/commercial-production"],
+};
+
+/** The studio's calendar day, wherever the server or the client happens to be. */
+const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+
 export default async function ProposalPage({ params }: { params: Promise<{ id: string }> }) {
   const p = await getProposal((await params).id);
   if (!p) notFound();
@@ -29,143 +47,135 @@ export default async function ProposalPage({ params }: { params: Promise<{ id: s
     return acc;
   }, {});
 
+  // The category carrying the most of the budget picks the picture.
+  const sum = (list: LineItem[]) => list.reduce((n, i) => n + i.total, 0);
+  const lead = Object.entries(byCat).sort((a, b) => sum(b[1]) - sum(a[1])).find(([cat]) => CATEGORY_MEDIA[cat])?.[0];
+  const media = (lead && CATEGORY_MEDIA[lead]) || SERVICE_MEDIA["/services/brand-films"];
+
+  const title = p.title || "Video Production Proposal";
+  const depositPct = Number(p.deposit_pct);
+  const expired = Boolean(p.valid_until) && String(p.valid_until).slice(0, 10) < today();
+  const decided = p.status === "accepted" || p.status === "declined";
+  const mailto = (subject: string) => `mailto:${LEGAL.email}?subject=${encodeURIComponent(`${subject}: ${title}`)}`;
+
   return (
-    <div className="min-h-svh bg-[#faf8f4] text-[#1c1a17] font-body">
-      <article className="max-w-[820px] mx-auto my-0 sm:my-10 bg-white sm:border border-black/10 sm:rounded-xl overflow-hidden sm:shadow-[0_20px_60px_rgba(28,26,23,0.08)] print:my-0 print:border-0 print:shadow-none print:max-w-none">
-        {/* Dark branded header */}
-        <header className="bg-bg text-ink px-6 sm:px-13 py-12 print:[-webkit-print-color-adjust:exact] print:[print-color-adjust:exact]">
-          <p className="font-display text-[0.95rem] font-semibold uppercase tracking-[0.22em]">
-            Gray<span className="text-accent">·</span>Content<span className="text-accent">·</span>Studio
-          </p>
-          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-accent mt-10">
-            Project Proposal
-          </p>
-          <h1 className="font-display font-semibold leading-[1.12] text-[clamp(1.9rem,5vw,2.8rem)] mt-2">
-            {p.title || "Video Production Proposal"}
-          </h1>
-          <dl className="flex flex-wrap gap-x-9 gap-y-4 mt-7 text-[0.85rem] text-muted">
-            {(p.client_name || p.company) && (
-              <div>
-                <dt>Prepared for</dt>
-                <dd className="text-ink font-medium">
-                  {p.client_name}
-                  {p.company ? ` · ${p.company}` : ""}
-                </dd>
-              </div>
-            )}
-            <div>
-              <dt>Date</dt>
-              <dd className="text-ink font-medium">
-                {new Date(p.created_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
-              </dd>
-            </div>
-            {p.valid_until && (
-              <div>
-                <dt>Valid until</dt>
-                <dd className="text-ink font-medium">
-                  {new Date(p.valid_until + "T00:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
-                </dd>
-              </div>
-            )}
-          </dl>
-        </header>
-
-        <div className="px-6 sm:px-13 py-10">
-          {p.notes && <p className="text-[#6f6a62] max-w-[60ch] mb-9">{p.notes}</p>}
-
-          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-[#b5842e] mb-4">
-            Included Services
-          </p>
-          <table className="w-full border-collapse text-[0.93rem]">
-            <thead>
-              <tr className="text-left text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#6f6a62]">
-                <th className="py-2.5 pr-2 border-b-2 border-[#1c1a17]">Service</th>
-                <th className="py-2.5 px-2 border-b-2 border-[#1c1a17] text-right hidden sm:table-cell">Unit Price</th>
-                <th className="py-2.5 px-2 border-b-2 border-[#1c1a17] text-right">Qty</th>
-                <th className="py-2.5 pl-2 border-b-2 border-[#1c1a17] text-right">Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              {Object.entries(byCat).map(([cat, catItems]) => (
-                <ProposalCategory key={cat} category={cat} items={catItems} />
-              ))}
-            </tbody>
-          </table>
-
-          <div className="ml-auto max-w-[340px] mt-8 text-[0.95rem]">
-            <TRow label="Subtotal" value={money(Number(p.subtotal))} />
-            {Number(p.rush_amt) > 0 && (
-              <TRow label={`${p.rush_name} (+${Number(p.rush_pct)}%)`} value={money(Number(p.rush_amt))} />
-            )}
-            {Number(p.travel_amt) > 0 && (
-              <TRow label={`Travel (${Number(p.travel_miles)} mi)`} value={money(Number(p.travel_amt))} />
-            )}
-            {Number(p.discount_amt) > 0 && (
-              <TRow label="Discount" value={`−${money(Number(p.discount_amt))}`} />
-            )}
-            <div className="flex justify-between gap-6 border-t-2 border-[#1c1a17] mt-2.5 pt-3 items-baseline">
-              <span className="font-semibold text-[1.1rem]">Total Investment</span>
-              <span className="font-display text-[1.45rem] text-[#b5842e] tabular-nums">
-                {money(Number(p.total))}
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-10 bg-[#faf8f4] border border-black/10 rounded-lg px-7 py-6 flex flex-wrap gap-x-12 gap-y-5">
-            <div>
-              <span className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-[#6f6a62]">
-                Deposit to book ({Number(p.deposit_pct)}%)
-              </span>
-              <strong className="block font-display text-[1.3rem] mt-0.5">{money(Number(p.deposit))}</strong>
-            </div>
-            <div>
-              <span className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-[#6f6a62]">
-                Balance on delivery
-              </span>
-              <strong className="block font-display text-[1.3rem] mt-0.5">{money(Number(p.balance))}</strong>
-            </div>
-          </div>
+    <div className="min-h-svh print:bg-white print:text-[#1c1a17]">
+      <header className="mx-auto w-[min(1200px,92vw)] pt-8 pb-16 print:pb-6">
+        <div className="print:hidden">
+          <Wordmark />
         </div>
+        <p className="hidden print:block font-display text-[1.1rem] font-semibold">Gray Content Studio</p>
 
-        <footer className="px-6 sm:px-13 py-8 border-t border-black/10 flex flex-wrap items-center justify-between gap-6">
-          <p className="text-[0.85rem] text-[#6f6a62]">
-            Gray Content Studio — Video Production · Editing · Animation
-          </p>
-          <PrintButton />
-        </footer>
-      </article>
+        <div className="mt-14 grid items-center gap-x-16 gap-y-12 lg:grid-cols-[1.1fr_1fr] print:mt-6 print:block">
+          <div>
+            <h1 className="font-display font-semibold tracking-[-0.03em] leading-[1.03] text-balance text-[clamp(2.4rem,5.6vw,4.6rem)] print:text-[2.2rem]">
+              {title}
+            </h1>
+            {(p.client_name || p.company) && (
+              <p className="mt-6 text-[1.15rem]">
+                Prepared for {[p.client_name, p.company].filter(Boolean).join(", ")}
+              </p>
+            )}
+            <p className="mt-2 text-[1rem] text-muted print:text-[#6f6a62]">
+              {longDay(p.created_at)}
+              {p.valid_until && `. ${expired ? "Expired" : "Valid until"} ${longDay(String(p.valid_until).slice(0, 10))}`}
+            </p>
+            {p.notes && (
+              <p className="mt-8 max-w-[56ch] whitespace-pre-line text-[1.08rem] leading-relaxed text-muted print:text-[#1c1a17]">{p.notes}</p>
+            )}
+          </div>
+          <figure className="print:hidden">
+            <Screen media={media} glow priority />
+            <figcaption className="mt-3 text-[0.9rem] text-muted">From our work: {media.credit}</figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <main className="relative bg-[#faf8f4] text-[#1c1a17] print:bg-white">
+        <div className="mx-auto grid w-[min(1200px,92vw)] items-start gap-x-16 gap-y-14 py-[clamp(3rem,8vh,5.5rem)] lg:grid-cols-[1.6fr_1fr] print:block print:py-4">
+          <section>
+            <h2 className="font-display text-[clamp(1.7rem,3.4vw,2.5rem)] font-semibold tracking-[-0.025em]">What you get</h2>
+            {Object.entries(byCat).map(([cat, list]) => (
+              <div key={cat} className="mt-10 print:mt-6">
+                <h3 className="flex items-baseline justify-between gap-6 border-b-2 border-[#1c1a17] pb-3 font-display text-[1.25rem] font-semibold break-after-avoid">
+                  {cat}
+                  <span className="text-[1rem] tabular-nums">{money(sum(list))}</span>
+                </h3>
+                <ul>
+                  {list.map((i) => (
+                    <li key={i.id} className="flex items-baseline justify-between gap-6 border-b border-black/10 py-4 break-inside-avoid">
+                      <span>
+                        <span className="text-[1.05rem] font-medium">{i.name}</span>
+                        <span className="block text-[0.95rem] text-[#6f6a62] tabular-nums">
+                          {i.qty} × {money(i.price)} per {i.unit}
+                        </span>
+                      </span>
+                      <span className="tabular-nums">{money(i.total)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+
+          <aside className="lg:sticky lg:top-10 print:mt-8 print:break-inside-avoid">
+            <h2 className="text-[1.05rem] font-medium text-[#6f6a62]">Your investment</h2>
+            <p className="mt-1 font-display text-[clamp(2.6rem,5vw,3.6rem)] font-semibold leading-none tracking-[-0.03em] tabular-nums">
+              {money(Number(p.total))}
+            </p>
+
+            <dl className="mt-7 text-[1rem]">
+              <Row label="Services" value={money(Number(p.subtotal))} />
+              {Number(p.rush_amt) > 0 && <Row label={`${p.rush_name} (+${Number(p.rush_pct)}%)`} value={money(Number(p.rush_amt))} />}
+              {Number(p.travel_amt) > 0 && <Row label={`Travel, ${Number(p.travel_miles)} miles`} value={money(Number(p.travel_amt))} />}
+              {Number(p.discount_amt) > 0 && <Row label="Discount" value={`−${money(Number(p.discount_amt))}`} />}
+            </dl>
+
+            <div aria-hidden="true" className="mt-8 flex h-3 gap-1 print:hidden">
+              <span className="rounded-sm bg-accent" style={{ width: `${depositPct}%` }} />
+              <span className="flex-1 rounded-sm bg-[#1c1a17]" />
+            </div>
+            <dl className="mt-4 flex justify-between gap-6">
+              <div>
+                <dt className="text-[0.95rem] text-[#6f6a62]">Deposit to book, {depositPct}%</dt>
+                <dd className="font-display text-[1.35rem] font-semibold tabular-nums">{money(Number(p.deposit))}</dd>
+              </div>
+              <div className="text-right">
+                <dt className="text-[0.95rem] text-[#6f6a62]">On delivery</dt>
+                <dd className="font-display text-[1.35rem] font-semibold tabular-nums">{money(Number(p.balance))}</dd>
+              </div>
+            </dl>
+
+            <div className="mt-9 grid gap-3 print:hidden">
+              {!decided && (
+                <a
+                  href={mailto(expired ? "Please refresh our proposal" : "We'd like to go ahead")}
+                  className="rounded-full bg-[#1c1a17] px-7 py-4 text-center font-semibold text-white transition-colors hover:bg-accent hover:text-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c1a17]"
+                >
+                  {expired ? "Ask for an updated proposal" : "Email us to go ahead"}
+                </a>
+              )}
+              <PrintButton />
+            </div>
+            <p className="mt-6 text-[0.98rem] leading-relaxed text-[#6f6a62]">
+              {p.status === "accepted" ? "You've accepted this proposal. " : ""}Questions, or something to change? Write to{" "}
+              <a href={mailto("Question about our proposal")} className="text-[#1c1a17] underline underline-offset-4 break-words">
+                {LEGAL.email}
+              </a>
+              .
+            </p>
+          </aside>
+        </div>
+      </main>
     </div>
   );
 }
 
-function ProposalCategory({ category, items }: { category: string; items: LineItem[] }) {
+function Row({ label, value }: { label: string; value: string }) {
   return (
-    <>
-      <tr>
-        <td colSpan={4} className="font-display text-[1.02rem] font-semibold pt-6 pb-1.5">
-          {category}
-        </td>
-      </tr>
-      {items.map((i) => (
-        <tr key={i.id} className="border-b border-black/10">
-          <td className="py-3 pr-2">
-            {i.name}
-            <span className="block text-[#6f6a62] text-[0.8rem]">per {i.unit}</span>
-          </td>
-          <td className="py-3 px-2 text-right tabular-nums hidden sm:table-cell">{money(i.price)}</td>
-          <td className="py-3 px-2 text-right tabular-nums">{i.qty}</td>
-          <td className="py-3 pl-2 text-right tabular-nums">{money(i.total)}</td>
-        </tr>
-      ))}
-    </>
-  );
-}
-
-function TRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex justify-between gap-6 py-1.5 text-[#6f6a62] tabular-nums">
-      <span>{label}</span>
-      <span className="text-[#1c1a17]">{value}</span>
+    <div className="flex justify-between gap-6 border-b border-black/10 py-2.5">
+      <dt className="text-[#6f6a62]">{label}</dt>
+      <dd className="tabular-nums">{value}</dd>
     </div>
   );
 }
