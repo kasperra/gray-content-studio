@@ -44,7 +44,6 @@ const cols = [
     title: "Resources",
     links: [
       { href: "/diagnostic", label: "Content Diagnostic" },
-      { href: "/premiere", label: "Make a Trailer" },
       { href: "/faq", label: "FAQ" },
     ],
   },
