@@ -60,7 +60,6 @@ const links = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/diagnostic", label: "Diagnostic" },
   { href: "/process", label: "Process" },
   { href: "/blog", label: "Blog" },
   { href: "/portal", label: "Client Login" },

@@ -37,6 +37,16 @@ pre() { ff -ss "$2" -t "$3" -i "$V/$1.mp4" -vf "$SCOPE,scale=854:-2:flags=lanczo
 pre dominion-energy 22.42 2.1 & pre ll-flooring 76.88 3.3 & pre hair-la-vie 47.6 3 & pre gigantic 29.55 2.05 &
 pre essential-elements 17.8 5.1 & pre ccwa 20.8 3.3 &
 wait
+# One more shot from the same films for each page that lists services side by
+# side, so no two rows in a section show the same thing (src/content/page-media.ts).
+shot() { ff -ss "$3" -t "$4" -i "$V/$2.mp4" -vf "$SCOPE,scale=854:-2:flags=lanczos,fps=24" $X -crf 27 $V/preview/$1.mp4; }
+shot dominion-boat dominion-energy 18.03 1.4 & shot dominion-truck dominion-energy 46.62 1.95 &
+shot ccwa-walk ccwa 26.4 3.8 & shot ccwa-interview ccwa 45.42 1.85 & shot ccwa-meeting ccwa 47.42 2.3 & shot ccwa-training ccwa 59.3 2.9 &
+wait
+shot ll-home ll-flooring 95 3.7 & shot hair-product hair-la-vie 54.7 1.9 & shot gigantic-portrait gigantic 14 3 &
+shot essential-pouch essential-elements 20.98 1.6 & shot essential-lab essential-elements 22.75 4.1 & shot 1md-hikers 1md-nutrition 40.48 1.85 &
+wait
+ff -ss 101.4 -t 4 -i $V/michael-blake.mp4 -vf "crop=iw:iw:0:0,scale=480:-2,fps=24" $X -crf 27 $V/preview/blake-street.mp4 &
 # Vertical film: top slice only. 1MD: the one run with no stock watermark or title.
 ff -ss 18.5 -t 5 -i $V/michael-blake.mp4 -vf "crop=iw:iw:0:0,scale=480:-2,fps=24" $X -crf 27 $V/preview/michael-blake.mp4 &
 ff -ss 30.05 -t 1.2 -i $V/1md-nutrition.mp4 -vf "crop=iw*0.94:ih*0.66:iw*0.03:0,scale=854:-2:flags=lanczos,setpts=1.8*PTS,fps=24" $X -crf 27 $V/preview/1md-nutrition.mp4 &

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { CASE_STUDIES } from "./case-studies";
 import { INDUSTRY_WORK, pageMedia } from "./page-media";
 import { ALL_LANDING_PAGES } from "./pages";
+import { HUB_GROUPS } from "./pages/groups";
 import { FILMS, HOME_WORK, REEL, SERVICE_MEDIA, VERTICAL_FILMS } from "./reel";
 import { INDUSTRIES, SERVICES } from "./site";
 
@@ -47,5 +48,26 @@ for (const media of pages) {
   onDisk(media.still);
   if (media.video) onDisk(media.video);
 }
+
+// Within one section of a hub, no two rows show the same footage.
+const distinct = (section: string, rows: { slug: string; still: string }[]) => {
+  const seen = new Map<string, string>();
+  for (const { slug, still } of rows) {
+    assert.ok(!seen.has(still), `"${section}": ${slug} repeats the footage of ${seen.get(still)}`);
+    seen.set(still, slug);
+  }
+};
+for (const [kind, groups] of Object.entries(HUB_GROUPS)) {
+  for (const g of groups) {
+    distinct(
+      `${kind}: ${g.title}`,
+      g.slugs.map((slug) => {
+        const page = ALL_LANDING_PAGES.find((p) => p.slug === slug);
+        return { slug, still: pageMedia(slug, page?.relatedWork).still };
+      })
+    );
+  }
+}
+distinct("industries", INDUSTRIES.map((i) => ({ slug: i.slug, still: pageMedia(i.slug, INDUSTRY_WORK[i.slug]).still })));
 
 console.log("reel: all checks passed");
